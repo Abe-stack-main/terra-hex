@@ -1,0 +1,30 @@
+# TERRA-HEX Phase 4 Webots Simulation Parameters
+# All physical robot dimensions remain sourced from terra_description/config/dimensions_05m.yaml.
+
+webots_sim:
+  basic_time_step_ms: 20           # 50 Hz physics & control loop matching locomotion/manipulation nodes
+  lidar_update_period_ms: 100      # 10 Hz 2D LiDAR scan (LD19 / RPLIDAR A1 class)
+  camera_update_period_ms: 100     # 10 Hz RGB-D camera stream (OAK-D Lite class)
+  imu_update_period_ms: 20         # 50 Hz IMU stream (BNO085 class)
+  publish_camera: true
+  publish_depth: true
+  publish_lidar: true
+  publish_ground_truth: true
+  publish_foot_contacts: true
+
+terrain_physics:
+  tpu_foot_friction: 1.15          # High-friction TPU 95A foot pad on outdoor gravel/soil
+  sample_object_friction: 0.95     # High-friction grip contact between TPU fingers and sample props
+  cargo_bay_friction: 0.85         # Prevents stowed samples from sliding out on 15-25 deg slopes
+  contact_bounce: 0.0
+  contact_soft_cfm: 0.0005
+  contact_soft_erp: 0.25
+
+proving_ground:
+  arena_size_ratio: 25.0           # Multiplied by chassis.length (25 * 0.24 m = 6.0 m arena for Phase A)
+  ramp_slope_deg: 15.0             # Matches auto-WAVE stability threshold test slope
+  ramp_length_ratio: 5.5           # 5.5 * chassis.length (~1.32 m)
+  ramp_width_ratio: 5.0            # 5.0 * chassis.width (~0.90 m)
+  step_height_ratios: [0.15, 0.25] # Scaled by chassis.ground_clearance (~17 mm and ~29 mm)
+  sample_diameter_ratio: 0.19      # Scaled by chassis.length (~45 mm rock/sample props)
+  sample_mass_ratio: 0.04          # Scaled by chassis.mass (~55-150 g graspable props)

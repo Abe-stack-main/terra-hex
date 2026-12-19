@@ -12,12 +12,12 @@ terra_locomotion_node:
     max_stride_ratio: 0.42          # Max half-stride as fraction of l2_femur
     max_linear_vel_mps: 0.16        # Nominal Phase A cruise speed (scaled automatically if needed)
     max_angular_vel_rps: 0.80       # Nominal yaw rate (rad/s)
-    # IMU body stabilization & heavy-load safety
+    # IMU body stabilization & heavy-load safety (tuned for delayed 50 Hz closed-loop IMU)
     enable_stabilizer: true
-    stabilizer_kp_roll: 0.85
-    stabilizer_kp_pitch: 0.85
-    stabilizer_kd_roll: 0.08
-    stabilizer_kd_pitch: 0.08
+    stabilizer_kp_roll: 0.35
+    stabilizer_kp_pitch: 0.35
+    stabilizer_kd_roll: 0.0
+    stabilizer_kd_pitch: 0.0
     stabilizer_max_tilt_rad: 0.2618 # +/-15 deg max body leveling authority
     enable_com_shift: true
     auto_wave_payload_kg: 0.50      # Enforce WAVE gait above 0.5 kg payload (STS3215 torque margin)

@@ -30,6 +30,7 @@ setup(
         "console_scripts": [
             "manipulation_node = terra_manipulation.manipulation_node:main",
             "pick_demo = terra_manipulation.pick_demo_node:main",
+            "crane_teleop = terra_manipulation.crane_teleop_node:main",
         ],
     },
 )

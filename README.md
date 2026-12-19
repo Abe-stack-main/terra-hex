@@ -48,4 +48,4 @@ check_urdf /tmp/terra_hex.urdf
 ros2 launch terra_description display_rviz.launch.py
 ```
 
-See [About TERRA-HEX](ABOUT_TERRA_HEX.md) for an overview of the project vision and demos, [AGENTS.md](AGENTS.md) for engineering invariants, and [docs/bom.md](docs/bom.md) for the full Bill of Materials and mass/torque/power analysis.
+See [About TERRA-HEX](ABOUT_TERRA_HEX.md) for an overview of the project vision and demos, [Webots Simulator Guide](docs/webots-simulator-guide.md) for running and driving the Phase 4 physics simulation, [AGENTS.md](AGENTS.md) for engineering invariants, and [docs/bom.md](docs/bom.md) for the full Bill of Materials and mass/torque/power analysis.

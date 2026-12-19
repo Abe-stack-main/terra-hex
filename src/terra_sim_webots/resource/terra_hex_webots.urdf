@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="terra_hex">
+  <webots>
+    <plugin type="terra_sim_webots.terra_webots_driver.TerraWebotsDriver">
+      <use_sim_time>true</use_sim_time>
+    </plugin>
+  </webots>
+</robot>

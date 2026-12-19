@@ -135,3 +135,16 @@ def test_gripper_phase_b_6x_scale_invariance() -> None:
     q_a = g_a.joint_angle_for_diameter(0.060)
     q_b = g_b.joint_angle_for_diameter(0.060 * scale)
     assert abs(q_a - q_b) < 1e-6
+
+
+def test_manual_command_position_clamping_and_slew() -> None:
+    gc = GripperController.from_yaml(CONFIG_YAML)
+    assert gc.command_position(-10.0) == pytest.approx(gc.proximal_lower)
+    for _ in range(40):
+        gc.step(0.02)
+    assert gc.position == pytest.approx(gc.proximal_lower)
+
+    assert gc.command_position(10.0) == pytest.approx(gc.proximal_upper)
+    for _ in range(40):
+        gc.step(0.02)
+    assert gc.position == pytest.approx(gc.proximal_upper)

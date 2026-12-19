@@ -1,0 +1,313 @@
+#VRML_SIM R2025a utf8
+# TERRA-HEX Outdoor Proving Ground (scale-invariant, auto-generated)
+
+EXTERNPROTO "../protos/TerraHex.proto"
+
+WorldInfo {
+  title "TERRA-HEX Outdoor Proving Ground"
+  info [
+    "Modular 6-legged explorer and transport robot rough-terrain proving ground."
+    "Includes flat staging pad, 15.0 deg slope ramp, stepped cobbles, SLAM landmarks, and graspable sample props."
+  ]
+  basicTimeStep 20
+  coordinateSystem "ENU"
+  gravity 9.81
+  contactProperties [
+    ContactProperties {
+      material1 "tpu_foot"
+      material2 "default"
+      coulombFriction [ 1.15 ]
+      bounce 0
+      softCFM 0.0005
+      softERP 0.25
+    }
+    ContactProperties {
+      material1 "tpu_finger"
+      material2 "sample_object"
+      coulombFriction [ 0.95 ]
+      bounce 0
+      softCFM 0.0005
+      softERP 0.25
+    }
+    ContactProperties {
+      material1 "default"
+      material2 "sample_object"
+      coulombFriction [ 0.85 ]
+      bounce 0
+      softCFM 0.0005
+      softERP 0.25
+    }
+  ]
+}
+
+Viewpoint {
+  orientation -0.22 0.28 0.93 2.35
+  position 1.08 -0.918 0.624
+  follow "terra_hex"
+  followType "Tracking Shot"
+  followSmoothness 0.85
+}
+
+Background {
+  skyColor [
+    0.58 0.74 0.92
+    0.80 0.87 0.95
+  ]
+}
+
+DirectionalLight {
+  ambientIntensity 0.65
+  direction -0.45 0.35 -0.82
+  intensity 1.4
+  castShadows TRUE
+}
+
+# Outdoor proving ground floor (compacted earth & gravel)
+Solid {
+  name "proving_ground_floor"
+  translation 0 0 -0.03
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.52 0.45 0.36
+        roughness 0.92
+        metalness 0.0
+      }
+      geometry Box {
+        size 6 6 0.06
+      }
+    }
+  ]
+  boundingObject Box {
+    size 6 6 0.06
+  }
+}
+
+# Perimeter low berm walls for 2D LiDAR SLAM boundary
+Solid {
+  name "perimeter_north_wall"
+  translation 3 0 0.092
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.42 0.38 0.33 roughness 0.9 metalness 0 }
+      geometry Box { size 0.06 6 0.184 }
+    }
+  ]
+  boundingObject Box { size 0.06 6 0.184 }
+}
+Solid {
+  name "perimeter_south_wall"
+  translation -3 0 0.092
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.42 0.38 0.33 roughness 0.9 metalness 0 }
+      geometry Box { size 0.06 6 0.184 }
+    }
+  ]
+  boundingObject Box { size 0.06 6 0.184 }
+}
+Solid {
+  name "perimeter_west_wall"
+  translation 0 3 0.092
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.42 0.38 0.33 roughness 0.9 metalness 0 }
+      geometry Box { size 6 0.06 0.184 }
+    }
+  ]
+  boundingObject Box { size 6 0.06 0.184 }
+}
+Solid {
+  name "perimeter_east_wall"
+  translation 0 -3 0.092
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.42 0.38 0.33 roughness 0.9 metalness 0 }
+      geometry Box { size 6 0.06 0.184 }
+    }
+  ]
+  boundingObject Box { size 6 0.06 0.184 }
+}
+
+# Slope test ramp (15.0 deg climb + plateau + descent)
+Solid {
+  name "slope_ramp_ascent"
+  translation 1.645511 0.72 0.156911
+  rotation 0 -1 0 0.261799
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.58 0.48 0.35 roughness 0.88 metalness 0 }
+      geometry Box { size 1.32 0.9 0.0288 }
+    }
+  ]
+  boundingObject Box { size 1.32 0.9 0.0288 }
+}
+Solid {
+  name "slope_ramp_plateau"
+  translation 2.667022 0.72 0.327241
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.55 0.46 0.34 roughness 0.88 metalness 0 }
+      geometry Box { size 0.768 0.9 0.0288 }
+    }
+  ]
+  boundingObject Box { size 0.768 0.9 0.0288 }
+}
+Solid {
+  name "slope_ramp_descent"
+  translation 3.688533 0.72 0.156911
+  rotation 0 1 0 0.261799
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.58 0.48 0.35 roughness 0.88 metalness 0 }
+      geometry Box { size 1.32 0.9 0.0288 }
+    }
+  ]
+  boundingObject Box { size 1.32 0.9 0.0288 }
+}
+
+# Stepped rough-terrain cobble obstacles
+Solid {
+  name "rough_step_low_1"
+  translation 0.96 -0.756 0.008625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.46 0.44 0.41 roughness 0.92 metalness 0 }
+      geometry Box { size 0.288 0.45 0.01725 }
+    }
+  ]
+  boundingObject Box { size 0.288 0.45 0.01725 }
+}
+Solid {
+  name "rough_step_high_2"
+  translation 1.32 -0.756 0.014375
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.42 0.40 0.38 roughness 0.92 metalness 0 }
+      geometry Box { size 0.288 0.45 0.02875 }
+    }
+  ]
+  boundingObject Box { size 0.288 0.45 0.02875 }
+}
+
+# SLAM landmark boulders & survey crates (non-symmetric 2D LiDAR features)
+Solid {
+  name "landmark_boulder_1"
+  translation 1.44 -0.288 0.092
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.38 0.36 0.35 roughness 0.95 metalness 0 }
+      geometry Box { size 0.336 0.264 0.184 }
+    }
+  ]
+  boundingObject Box { size 0.336 0.264 0.184 }
+}
+Solid {
+  name "landmark_crate_2"
+  translation -1.08 0.912 0.1035
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.62 0.45 0.24 roughness 0.8 metalness 0 }
+      geometry Box { size 0.312 0.312 0.207 }
+    }
+  ]
+  boundingObject Box { size 0.312 0.312 0.207 }
+}
+Solid {
+  name "landmark_pillar_3"
+  translation -0.84 -1.08 0.1265
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.48 0.50 0.52 roughness 0.75 metalness 0.1 }
+      geometry Cylinder { height 0.253 radius 0.132 }
+    }
+  ]
+  boundingObject Cylinder { height 0.253 radius 0.132 }
+}
+
+# Graspable dynamic physics sample props (near crane reach + field collection)
+DEF SAMPLE_ROCK_NEAR Solid {
+  name "sample_rock_near"
+  translation 0.2694 0.027 0.0228
+  contactMaterial "sample_object"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.36 0.12
+        roughness 0.75
+        metalness 0.05
+      }
+      geometry Sphere {
+        radius 0.0228
+      }
+    }
+  ]
+  boundingObject Sphere {
+    radius 0.0228
+  }
+  physics Physics {
+    density -1
+    mass 0.0552
+    centerOfMass [ 0 0 0 ]
+    inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+  }
+}
+DEF SAMPLE_ORE_FIELD_1 Solid {
+  name "sample_ore_field_1"
+  translation 0.72 -0.324 0.0228
+  contactMaterial "sample_object"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.18 0.72 0.35
+        roughness 0.7
+        metalness 0.1
+      }
+      geometry Box {
+        size 0.0456 0.0456 0.0456
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.0456 0.0456 0.0456
+  }
+  physics Physics {
+    density -1
+    mass 0.0552
+  }
+}
+DEF SAMPLE_CORE_FIELD_2 Solid {
+  name "sample_core_field_2"
+  translation 1.32 0.27 0.0228
+  contactMaterial "sample_object"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.90 0.72 0.15
+        roughness 0.65
+        metalness 0.1
+      }
+      geometry Cylinder {
+        height 0.0456
+        radius 0.01938
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.0456
+    radius 0.01938
+  }
+  physics Physics {
+    density -1
+    mass 0.0552
+  }
+}
+
+# TERRA-HEX Autonomous Explorer & Transport Hexapod
+DEF TERRA_HEX TerraHex {
+  translation 0 0 0.145
+  rotation 0 0 1 0
+  name "terra_hex"
+  controller "<extern>"
+  supervisor TRUE
+}

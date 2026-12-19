@@ -118,7 +118,7 @@ class TerraLocomotionNode(Node):
 
         # Runtime command & sensor state
         self._cmd_vel = GaitCommand()
-        self._last_cmd_time_ns: int = 0
+        self._last_cmd_time_ns: int | None = None
         self._measured_roll: float = 0.0
         self._measured_pitch: float = 0.0
         self._roll_rate: float = 0.0
@@ -206,7 +206,10 @@ class TerraLocomotionNode(Node):
         self._last_tick_ns = now_ns
 
         # Command watchdog stops walking cleanly if /cmd_vel stream stalls
-        if self._last_cmd_time_ns == 0 or (now_ns - self._last_cmd_time_ns) * 1e-9 > self._cmd_timeout_s:
+        if (
+            self._last_cmd_time_ns is None
+            or (now_ns - self._last_cmd_time_ns) * 1e-9 > self._cmd_timeout_s
+        ):
             active_cmd = GaitCommand(0.0, 0.0, 0.0)
         else:
             active_cmd = self._cmd_vel

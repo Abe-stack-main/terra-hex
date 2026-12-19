@@ -1,0 +1,2233 @@
+#VRML_SIM R2025a utf8
+# license: Apache-2.0
+# Auto-generated from TERRA-HEX dimensions YAML via terra_sim_webots.proto_builder.
+# Total dry mass: 3.659 kg
+
+PROTO TerraHex [
+  field SFVec3f    translation  0 0 0.145
+  field SFRotation rotation     0 0 1 0
+  field SFString   name         "terra_hex"
+  field SFString   controller   "<extern>"
+  field MFString   controllerArgs []
+  field SFBool     supervisor   FALSE
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    controllerArgs IS controllerArgs
+    supervisor IS supervisor
+    children [
+      # Twin-deck chassis visual structure
+      Pose {
+        translation 0 0 0.028
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.14 0.16 0.19
+              roughness 0.5
+              metalness 0.2
+            }
+            geometry Box {
+              size 0.24 0.1296 0.004
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.14 0.16 0.19
+              roughness 0.5
+              metalness 0.2
+            }
+            geometry Box {
+              size 0.1728 0.18 0.004
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.028
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.14 0.16 0.19
+              roughness 0.5
+              metalness 0.2
+            }
+            geometry Box {
+              size 0.24 0.1296 0.004
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.14 0.16 0.19
+              roughness 0.5
+              metalness 0.2
+            }
+            geometry Box {
+              size 0.1728 0.18 0.004
+            }
+          }
+        ]
+      }
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.42 0.46 0.50
+          roughness 0.4
+          metalness 0.55
+        }
+        geometry Box {
+          size 0.1488 0.1116 0.052
+        }
+      }
+      Pose {
+        translation 0.084 0.063 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.88 0.56 0.12
+              roughness 0.4
+              metalness 0.3
+            }
+            geometry Cylinder {
+              height 0.052
+              radius 0.005
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0.084 -0.063 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.88 0.56 0.12
+              roughness 0.4
+              metalness 0.3
+            }
+            geometry Cylinder {
+              height 0.052
+              radius 0.005
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.084 0.063 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.88 0.56 0.12
+              roughness 0.4
+              metalness 0.3
+            }
+            geometry Cylinder {
+              height 0.052
+              radius 0.005
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.084 -0.063 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.88 0.56 0.12
+              roughness 0.4
+              metalness 0.3
+            }
+            geometry Cylinder {
+              height 0.052
+              radius 0.005
+            }
+          }
+        ]
+      }
+      # Rear modular open-top cargo bay visual structure (collision walls fused into Robot boundingObject)
+      Pose {
+        translation -0.05 0 0.03
+        children [
+          Pose {
+            translation 0 0 0.002
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.32 0.40 0.26
+                  roughness 0.65
+                  metalness 0.05
+                }
+                geometry Box {
+                  size 0.14 0.15 0.004
+                }
+              }
+            ]
+          }
+          Pose {
+            translation 0.068 0 0.045
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.32 0.40 0.26
+                  roughness 0.65
+                  metalness 0.05
+                }
+                geometry Box {
+                  size 0.004 0.15 0.09
+                }
+              }
+            ]
+          }
+          Pose {
+            translation -0.068 0 0.045
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.32 0.40 0.26
+                  roughness 0.65
+                  metalness 0.05
+                }
+                geometry Box {
+                  size 0.004 0.15 0.09
+                }
+              }
+            ]
+          }
+          Pose {
+            translation 0 0.073 0.045
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.32 0.40 0.26
+                  roughness 0.65
+                  metalness 0.05
+                }
+                geometry Box {
+                  size 0.14 0.004 0.09
+                }
+              }
+            ]
+          }
+          Pose {
+            translation 0 -0.073 0.045
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.32 0.40 0.26
+                  roughness 0.65
+                  metalness 0.05
+                }
+                geometry Box {
+                  size 0.14 0.004 0.09
+                }
+              }
+            ]
+          }
+        ]
+      }
+      # Onboard 9-DoF IMU (BNO085) + simulation ground-truth GPS
+      InertialUnit {
+        name "imu_orientation"
+        translation 0 0 0
+      }
+      Gyro {
+        name "imu_gyro"
+        translation 0 0 0
+      }
+      Accelerometer {
+        name "imu_accel"
+        translation 0 0 0
+      }
+      GPS {
+        name "gps_ground_truth"
+        translation 0 0 0
+      }
+      # Front chin-mounted 2D LiDAR (unobstructed aft crane sweep)
+      Lidar {
+        name "lidar_2d"
+        translation 0.125 0 -0.012
+        horizontalResolution 360
+        fieldOfView 6.283185
+        verticalFieldOfView 0.05
+        numberOfLayers 1
+        minRange 0.084
+        maxRange 12
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.45 0.78
+              roughness 0.35
+              metalness 0.3
+            }
+            geometry Cylinder {
+              height 0.034
+              radius 0.02
+            }
+          }
+        ]
+      }
+      # Front upper-deck RGB-D Camera (OAK-D Lite)
+      Pose {
+        translation 0.122 0 0.018
+        rotation 0 1 0 0.2618
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.45 0.78
+              roughness 0.35
+              metalness 0.3
+            }
+            geometry Box {
+              size 0.02 0.091 0.028
+            }
+          }
+          Camera {
+            name "camera_rgb"
+            fieldOfView 1.204
+            width 320
+            height 240
+            near 0.036
+            far 12
+          }
+          RangeFinder {
+            name "camera_depth"
+            fieldOfView 1.204
+            width 320
+            height 240
+            minRange 0.084
+            maxRange 6
+          }
+        ]
+      }
+      # 6 x 3-DoF Sprawling Insectoid Legs
+      Pose {
+        translation 0.12 0.065 0
+        rotation 0 0 1 0.785398
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor 0 0 0
+              position 0
+              dampingConstant 0.08
+              staticFriction 0.02
+            }
+            device [
+              RotationalMotor {
+                name "fl_coxa_joint"
+                minPosition -0.8727
+                maxPosition 0.8727
+                maxVelocity 4.5
+                maxTorque 2.94
+                controlPID 10 0 0
+              }
+              PositionSensor {
+                name "fl_coxa_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              name "fl_coxa_link"
+              translation 0 0 0
+              rotation 0 0 1 0
+              children [
+                Pose {
+                  translation 0.021 0 0
+                  rotation 0 1 0 1.570796
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.88 0.56 0.12
+                        roughness 0.45
+                        metalness 0.25
+                      }
+                      geometry Cylinder {
+                        height 0.042
+                        radius 0.014
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 -1 0
+                    anchor 0.042 0 0
+                    position -0.0033
+                    dampingConstant 0.08
+                    staticFriction 0.02
+                  }
+                  device [
+                    RotationalMotor {
+                      name "fl_femur_joint"
+                      minPosition -1.3963
+                      maxPosition 1.5708
+                      maxVelocity 4.5
+                      maxTorque 2.94
+                      controlPID 10 0 0
+                    }
+                    PositionSensor {
+                      name "fl_femur_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    name "fl_femur_link"
+                    translation 0.042 0 0
+                    rotation 0 1 0 0.0033
+                    children [
+                      Pose {
+                        translation 0.0525 0 0
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.14 0.16 0.19
+                              roughness 0.5
+                              metalness 0.2
+                            }
+                            geometry Box {
+                              size 0.105 0.02 0.024
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 -1 0
+                          anchor 0.105 0 0
+                          position -1.6365
+                          dampingConstant 0.08
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "fl_tibia_joint"
+                            minPosition -2.4435
+                            maxPosition -0.2618
+                            maxVelocity 4.5
+                            maxTorque 2.94
+                            controlPID 10 0 0
+                          }
+                          PositionSensor {
+                            name "fl_tibia_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          name "fl_tibia_link"
+                          translation 0.105 0 0
+                          rotation 0 1 0 1.6365
+                          children [
+                            Pose {
+                              translation 0.0675 0 0
+                              rotation 0 1 0 1.570796
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.42 0.46 0.50
+                                    roughness 0.38
+                                    metalness 0.55
+                                  }
+                                  geometry Cylinder {
+                                    height 0.135
+                                    radius 0.011
+                                  }
+                                }
+                              ]
+                            }
+                            TouchSensor {
+                              name "fl_foot_bumper"
+                              translation 0.135 0 0
+                              type "bumper"
+                              contactMaterial "tpu_foot"
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.08 0.08 0.09
+                                    roughness 0.9
+                                    metalness 0.0
+                                  }
+                                  geometry Sphere {
+                                    radius 0.01
+                                  }
+                                }
+                              ]
+                              boundingObject Sphere {
+                                radius 0.01
+                              }
+                            }
+                          ]
+                          boundingObject Pose {
+                            translation 0.0675 0 0
+                            rotation 0 1 0 1.570796
+                            children [
+                              Cylinder {
+                                height 0.135
+                                radius 0.011
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.065
+                            centerOfMass [ 0.0675 0 0 ]
+                            inertiaMatrix [ 0.000025 0.000101 0.000101 0 0 0 ]
+                          }
+                        }
+                      }
+                    ]
+                    boundingObject Pose {
+                      translation 0.0525 0 0
+                      children [
+                        Box {
+                          size 0.105 0.02 0.024
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.095
+                      centerOfMass [ 0.0525 0 0 ]
+                      inertiaMatrix [ 0.000023 0.000092 0.00009 0 0 0 ]
+                    }
+                  }
+                }
+              ]
+              boundingObject Pose {
+                translation 0.021 0 0
+                rotation 0 1 0 1.570796
+                children [
+                  Cylinder {
+                    height 0.042
+                    radius 0.014
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.07
+                centerOfMass [ 0.021 0 0 ]
+                inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+              }
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.09 0
+        rotation 0 0 1 1.570796
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor 0 0 0
+              position 0
+              dampingConstant 0.08
+              staticFriction 0.02
+            }
+            device [
+              RotationalMotor {
+                name "ml_coxa_joint"
+                minPosition -0.8727
+                maxPosition 0.8727
+                maxVelocity 4.5
+                maxTorque 2.94
+                controlPID 10 0 0
+              }
+              PositionSensor {
+                name "ml_coxa_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              name "ml_coxa_link"
+              translation 0 0 0
+              rotation 0 0 1 0
+              children [
+                Pose {
+                  translation 0.021 0 0
+                  rotation 0 1 0 1.570796
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.88 0.56 0.12
+                        roughness 0.45
+                        metalness 0.25
+                      }
+                      geometry Cylinder {
+                        height 0.042
+                        radius 0.014
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 -1 0
+                    anchor 0.042 0 0
+                    position -0.0033
+                    dampingConstant 0.08
+                    staticFriction 0.02
+                  }
+                  device [
+                    RotationalMotor {
+                      name "ml_femur_joint"
+                      minPosition -1.3963
+                      maxPosition 1.5708
+                      maxVelocity 4.5
+                      maxTorque 2.94
+                      controlPID 10 0 0
+                    }
+                    PositionSensor {
+                      name "ml_femur_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    name "ml_femur_link"
+                    translation 0.042 0 0
+                    rotation 0 1 0 0.0033
+                    children [
+                      Pose {
+                        translation 0.0525 0 0
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.14 0.16 0.19
+                              roughness 0.5
+                              metalness 0.2
+                            }
+                            geometry Box {
+                              size 0.105 0.02 0.024
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 -1 0
+                          anchor 0.105 0 0
+                          position -1.6365
+                          dampingConstant 0.08
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "ml_tibia_joint"
+                            minPosition -2.4435
+                            maxPosition -0.2618
+                            maxVelocity 4.5
+                            maxTorque 2.94
+                            controlPID 10 0 0
+                          }
+                          PositionSensor {
+                            name "ml_tibia_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          name "ml_tibia_link"
+                          translation 0.105 0 0
+                          rotation 0 1 0 1.6365
+                          children [
+                            Pose {
+                              translation 0.0675 0 0
+                              rotation 0 1 0 1.570796
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.42 0.46 0.50
+                                    roughness 0.38
+                                    metalness 0.55
+                                  }
+                                  geometry Cylinder {
+                                    height 0.135
+                                    radius 0.011
+                                  }
+                                }
+                              ]
+                            }
+                            TouchSensor {
+                              name "ml_foot_bumper"
+                              translation 0.135 0 0
+                              type "bumper"
+                              contactMaterial "tpu_foot"
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.08 0.08 0.09
+                                    roughness 0.9
+                                    metalness 0.0
+                                  }
+                                  geometry Sphere {
+                                    radius 0.01
+                                  }
+                                }
+                              ]
+                              boundingObject Sphere {
+                                radius 0.01
+                              }
+                            }
+                          ]
+                          boundingObject Pose {
+                            translation 0.0675 0 0
+                            rotation 0 1 0 1.570796
+                            children [
+                              Cylinder {
+                                height 0.135
+                                radius 0.011
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.065
+                            centerOfMass [ 0.0675 0 0 ]
+                            inertiaMatrix [ 0.000025 0.000101 0.000101 0 0 0 ]
+                          }
+                        }
+                      }
+                    ]
+                    boundingObject Pose {
+                      translation 0.0525 0 0
+                      children [
+                        Box {
+                          size 0.105 0.02 0.024
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.095
+                      centerOfMass [ 0.0525 0 0 ]
+                      inertiaMatrix [ 0.000023 0.000092 0.00009 0 0 0 ]
+                    }
+                  }
+                }
+              ]
+              boundingObject Pose {
+                translation 0.021 0 0
+                rotation 0 1 0 1.570796
+                children [
+                  Cylinder {
+                    height 0.042
+                    radius 0.014
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.07
+                centerOfMass [ 0.021 0 0 ]
+                inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+              }
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.12 0.065 0
+        rotation 0 0 1 2.356194
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor 0 0 0
+              position 0
+              dampingConstant 0.08
+              staticFriction 0.02
+            }
+            device [
+              RotationalMotor {
+                name "rl_coxa_joint"
+                minPosition -0.8727
+                maxPosition 0.8727
+                maxVelocity 4.5
+                maxTorque 2.94
+                controlPID 10 0 0
+              }
+              PositionSensor {
+                name "rl_coxa_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              name "rl_coxa_link"
+              translation 0 0 0
+              rotation 0 0 1 0
+              children [
+                Pose {
+                  translation 0.021 0 0
+                  rotation 0 1 0 1.570796
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.88 0.56 0.12
+                        roughness 0.45
+                        metalness 0.25
+                      }
+                      geometry Cylinder {
+                        height 0.042
+                        radius 0.014
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 -1 0
+                    anchor 0.042 0 0
+                    position -0.0033
+                    dampingConstant 0.08
+                    staticFriction 0.02
+                  }
+                  device [
+                    RotationalMotor {
+                      name "rl_femur_joint"
+                      minPosition -1.3963
+                      maxPosition 1.5708
+                      maxVelocity 4.5
+                      maxTorque 2.94
+                      controlPID 10 0 0
+                    }
+                    PositionSensor {
+                      name "rl_femur_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    name "rl_femur_link"
+                    translation 0.042 0 0
+                    rotation 0 1 0 0.0033
+                    children [
+                      Pose {
+                        translation 0.0525 0 0
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.14 0.16 0.19
+                              roughness 0.5
+                              metalness 0.2
+                            }
+                            geometry Box {
+                              size 0.105 0.02 0.024
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 -1 0
+                          anchor 0.105 0 0
+                          position -1.6365
+                          dampingConstant 0.08
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "rl_tibia_joint"
+                            minPosition -2.4435
+                            maxPosition -0.2618
+                            maxVelocity 4.5
+                            maxTorque 2.94
+                            controlPID 10 0 0
+                          }
+                          PositionSensor {
+                            name "rl_tibia_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          name "rl_tibia_link"
+                          translation 0.105 0 0
+                          rotation 0 1 0 1.6365
+                          children [
+                            Pose {
+                              translation 0.0675 0 0
+                              rotation 0 1 0 1.570796
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.42 0.46 0.50
+                                    roughness 0.38
+                                    metalness 0.55
+                                  }
+                                  geometry Cylinder {
+                                    height 0.135
+                                    radius 0.011
+                                  }
+                                }
+                              ]
+                            }
+                            TouchSensor {
+                              name "rl_foot_bumper"
+                              translation 0.135 0 0
+                              type "bumper"
+                              contactMaterial "tpu_foot"
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.08 0.08 0.09
+                                    roughness 0.9
+                                    metalness 0.0
+                                  }
+                                  geometry Sphere {
+                                    radius 0.01
+                                  }
+                                }
+                              ]
+                              boundingObject Sphere {
+                                radius 0.01
+                              }
+                            }
+                          ]
+                          boundingObject Pose {
+                            translation 0.0675 0 0
+                            rotation 0 1 0 1.570796
+                            children [
+                              Cylinder {
+                                height 0.135
+                                radius 0.011
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.065
+                            centerOfMass [ 0.0675 0 0 ]
+                            inertiaMatrix [ 0.000025 0.000101 0.000101 0 0 0 ]
+                          }
+                        }
+                      }
+                    ]
+                    boundingObject Pose {
+                      translation 0.0525 0 0
+                      children [
+                        Box {
+                          size 0.105 0.02 0.024
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.095
+                      centerOfMass [ 0.0525 0 0 ]
+                      inertiaMatrix [ 0.000023 0.000092 0.00009 0 0 0 ]
+                    }
+                  }
+                }
+              ]
+              boundingObject Pose {
+                translation 0.021 0 0
+                rotation 0 1 0 1.570796
+                children [
+                  Cylinder {
+                    height 0.042
+                    radius 0.014
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.07
+                centerOfMass [ 0.021 0 0 ]
+                inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+              }
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0.12 -0.065 0
+        rotation 0 0 -1 0.785398
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor 0 0 0
+              position 0
+              dampingConstant 0.08
+              staticFriction 0.02
+            }
+            device [
+              RotationalMotor {
+                name "fr_coxa_joint"
+                minPosition -0.8727
+                maxPosition 0.8727
+                maxVelocity 4.5
+                maxTorque 2.94
+                controlPID 10 0 0
+              }
+              PositionSensor {
+                name "fr_coxa_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              name "fr_coxa_link"
+              translation 0 0 0
+              rotation 0 0 1 0
+              children [
+                Pose {
+                  translation 0.021 0 0
+                  rotation 0 1 0 1.570796
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.88 0.56 0.12
+                        roughness 0.45
+                        metalness 0.25
+                      }
+                      geometry Cylinder {
+                        height 0.042
+                        radius 0.014
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 -1 0
+                    anchor 0.042 0 0
+                    position -0.0033
+                    dampingConstant 0.08
+                    staticFriction 0.02
+                  }
+                  device [
+                    RotationalMotor {
+                      name "fr_femur_joint"
+                      minPosition -1.3963
+                      maxPosition 1.5708
+                      maxVelocity 4.5
+                      maxTorque 2.94
+                      controlPID 10 0 0
+                    }
+                    PositionSensor {
+                      name "fr_femur_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    name "fr_femur_link"
+                    translation 0.042 0 0
+                    rotation 0 1 0 0.0033
+                    children [
+                      Pose {
+                        translation 0.0525 0 0
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.14 0.16 0.19
+                              roughness 0.5
+                              metalness 0.2
+                            }
+                            geometry Box {
+                              size 0.105 0.02 0.024
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 -1 0
+                          anchor 0.105 0 0
+                          position -1.6365
+                          dampingConstant 0.08
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "fr_tibia_joint"
+                            minPosition -2.4435
+                            maxPosition -0.2618
+                            maxVelocity 4.5
+                            maxTorque 2.94
+                            controlPID 10 0 0
+                          }
+                          PositionSensor {
+                            name "fr_tibia_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          name "fr_tibia_link"
+                          translation 0.105 0 0
+                          rotation 0 1 0 1.6365
+                          children [
+                            Pose {
+                              translation 0.0675 0 0
+                              rotation 0 1 0 1.570796
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.42 0.46 0.50
+                                    roughness 0.38
+                                    metalness 0.55
+                                  }
+                                  geometry Cylinder {
+                                    height 0.135
+                                    radius 0.011
+                                  }
+                                }
+                              ]
+                            }
+                            TouchSensor {
+                              name "fr_foot_bumper"
+                              translation 0.135 0 0
+                              type "bumper"
+                              contactMaterial "tpu_foot"
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.08 0.08 0.09
+                                    roughness 0.9
+                                    metalness 0.0
+                                  }
+                                  geometry Sphere {
+                                    radius 0.01
+                                  }
+                                }
+                              ]
+                              boundingObject Sphere {
+                                radius 0.01
+                              }
+                            }
+                          ]
+                          boundingObject Pose {
+                            translation 0.0675 0 0
+                            rotation 0 1 0 1.570796
+                            children [
+                              Cylinder {
+                                height 0.135
+                                radius 0.011
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.065
+                            centerOfMass [ 0.0675 0 0 ]
+                            inertiaMatrix [ 0.000025 0.000101 0.000101 0 0 0 ]
+                          }
+                        }
+                      }
+                    ]
+                    boundingObject Pose {
+                      translation 0.0525 0 0
+                      children [
+                        Box {
+                          size 0.105 0.02 0.024
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.095
+                      centerOfMass [ 0.0525 0 0 ]
+                      inertiaMatrix [ 0.000023 0.000092 0.00009 0 0 0 ]
+                    }
+                  }
+                }
+              ]
+              boundingObject Pose {
+                translation 0.021 0 0
+                rotation 0 1 0 1.570796
+                children [
+                  Cylinder {
+                    height 0.042
+                    radius 0.014
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.07
+                centerOfMass [ 0.021 0 0 ]
+                inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+              }
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.09 0
+        rotation 0 0 -1 1.570796
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor 0 0 0
+              position 0
+              dampingConstant 0.08
+              staticFriction 0.02
+            }
+            device [
+              RotationalMotor {
+                name "mr_coxa_joint"
+                minPosition -0.8727
+                maxPosition 0.8727
+                maxVelocity 4.5
+                maxTorque 2.94
+                controlPID 10 0 0
+              }
+              PositionSensor {
+                name "mr_coxa_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              name "mr_coxa_link"
+              translation 0 0 0
+              rotation 0 0 1 0
+              children [
+                Pose {
+                  translation 0.021 0 0
+                  rotation 0 1 0 1.570796
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.88 0.56 0.12
+                        roughness 0.45
+                        metalness 0.25
+                      }
+                      geometry Cylinder {
+                        height 0.042
+                        radius 0.014
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 -1 0
+                    anchor 0.042 0 0
+                    position -0.0033
+                    dampingConstant 0.08
+                    staticFriction 0.02
+                  }
+                  device [
+                    RotationalMotor {
+                      name "mr_femur_joint"
+                      minPosition -1.3963
+                      maxPosition 1.5708
+                      maxVelocity 4.5
+                      maxTorque 2.94
+                      controlPID 10 0 0
+                    }
+                    PositionSensor {
+                      name "mr_femur_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    name "mr_femur_link"
+                    translation 0.042 0 0
+                    rotation 0 1 0 0.0033
+                    children [
+                      Pose {
+                        translation 0.0525 0 0
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.14 0.16 0.19
+                              roughness 0.5
+                              metalness 0.2
+                            }
+                            geometry Box {
+                              size 0.105 0.02 0.024
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 -1 0
+                          anchor 0.105 0 0
+                          position -1.6365
+                          dampingConstant 0.08
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "mr_tibia_joint"
+                            minPosition -2.4435
+                            maxPosition -0.2618
+                            maxVelocity 4.5
+                            maxTorque 2.94
+                            controlPID 10 0 0
+                          }
+                          PositionSensor {
+                            name "mr_tibia_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          name "mr_tibia_link"
+                          translation 0.105 0 0
+                          rotation 0 1 0 1.6365
+                          children [
+                            Pose {
+                              translation 0.0675 0 0
+                              rotation 0 1 0 1.570796
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.42 0.46 0.50
+                                    roughness 0.38
+                                    metalness 0.55
+                                  }
+                                  geometry Cylinder {
+                                    height 0.135
+                                    radius 0.011
+                                  }
+                                }
+                              ]
+                            }
+                            TouchSensor {
+                              name "mr_foot_bumper"
+                              translation 0.135 0 0
+                              type "bumper"
+                              contactMaterial "tpu_foot"
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.08 0.08 0.09
+                                    roughness 0.9
+                                    metalness 0.0
+                                  }
+                                  geometry Sphere {
+                                    radius 0.01
+                                  }
+                                }
+                              ]
+                              boundingObject Sphere {
+                                radius 0.01
+                              }
+                            }
+                          ]
+                          boundingObject Pose {
+                            translation 0.0675 0 0
+                            rotation 0 1 0 1.570796
+                            children [
+                              Cylinder {
+                                height 0.135
+                                radius 0.011
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.065
+                            centerOfMass [ 0.0675 0 0 ]
+                            inertiaMatrix [ 0.000025 0.000101 0.000101 0 0 0 ]
+                          }
+                        }
+                      }
+                    ]
+                    boundingObject Pose {
+                      translation 0.0525 0 0
+                      children [
+                        Box {
+                          size 0.105 0.02 0.024
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.095
+                      centerOfMass [ 0.0525 0 0 ]
+                      inertiaMatrix [ 0.000023 0.000092 0.00009 0 0 0 ]
+                    }
+                  }
+                }
+              ]
+              boundingObject Pose {
+                translation 0.021 0 0
+                rotation 0 1 0 1.570796
+                children [
+                  Cylinder {
+                    height 0.042
+                    radius 0.014
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.07
+                centerOfMass [ 0.021 0 0 ]
+                inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+              }
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.12 -0.065 0
+        rotation 0 0 -1 2.356194
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor 0 0 0
+              position 0
+              dampingConstant 0.08
+              staticFriction 0.02
+            }
+            device [
+              RotationalMotor {
+                name "rr_coxa_joint"
+                minPosition -0.8727
+                maxPosition 0.8727
+                maxVelocity 4.5
+                maxTorque 2.94
+                controlPID 10 0 0
+              }
+              PositionSensor {
+                name "rr_coxa_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              name "rr_coxa_link"
+              translation 0 0 0
+              rotation 0 0 1 0
+              children [
+                Pose {
+                  translation 0.021 0 0
+                  rotation 0 1 0 1.570796
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.88 0.56 0.12
+                        roughness 0.45
+                        metalness 0.25
+                      }
+                      geometry Cylinder {
+                        height 0.042
+                        radius 0.014
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 -1 0
+                    anchor 0.042 0 0
+                    position -0.0033
+                    dampingConstant 0.08
+                    staticFriction 0.02
+                  }
+                  device [
+                    RotationalMotor {
+                      name "rr_femur_joint"
+                      minPosition -1.3963
+                      maxPosition 1.5708
+                      maxVelocity 4.5
+                      maxTorque 2.94
+                      controlPID 10 0 0
+                    }
+                    PositionSensor {
+                      name "rr_femur_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    name "rr_femur_link"
+                    translation 0.042 0 0
+                    rotation 0 1 0 0.0033
+                    children [
+                      Pose {
+                        translation 0.0525 0 0
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.14 0.16 0.19
+                              roughness 0.5
+                              metalness 0.2
+                            }
+                            geometry Box {
+                              size 0.105 0.02 0.024
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 -1 0
+                          anchor 0.105 0 0
+                          position -1.6365
+                          dampingConstant 0.08
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "rr_tibia_joint"
+                            minPosition -2.4435
+                            maxPosition -0.2618
+                            maxVelocity 4.5
+                            maxTorque 2.94
+                            controlPID 10 0 0
+                          }
+                          PositionSensor {
+                            name "rr_tibia_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          name "rr_tibia_link"
+                          translation 0.105 0 0
+                          rotation 0 1 0 1.6365
+                          children [
+                            Pose {
+                              translation 0.0675 0 0
+                              rotation 0 1 0 1.570796
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.42 0.46 0.50
+                                    roughness 0.38
+                                    metalness 0.55
+                                  }
+                                  geometry Cylinder {
+                                    height 0.135
+                                    radius 0.011
+                                  }
+                                }
+                              ]
+                            }
+                            TouchSensor {
+                              name "rr_foot_bumper"
+                              translation 0.135 0 0
+                              type "bumper"
+                              contactMaterial "tpu_foot"
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.08 0.08 0.09
+                                    roughness 0.9
+                                    metalness 0.0
+                                  }
+                                  geometry Sphere {
+                                    radius 0.01
+                                  }
+                                }
+                              ]
+                              boundingObject Sphere {
+                                radius 0.01
+                              }
+                            }
+                          ]
+                          boundingObject Pose {
+                            translation 0.0675 0 0
+                            rotation 0 1 0 1.570796
+                            children [
+                              Cylinder {
+                                height 0.135
+                                radius 0.011
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.065
+                            centerOfMass [ 0.0675 0 0 ]
+                            inertiaMatrix [ 0.000025 0.000101 0.000101 0 0 0 ]
+                          }
+                        }
+                      }
+                    ]
+                    boundingObject Pose {
+                      translation 0.0525 0 0
+                      children [
+                        Box {
+                          size 0.105 0.02 0.024
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.095
+                      centerOfMass [ 0.0525 0 0 ]
+                      inertiaMatrix [ 0.000023 0.000092 0.00009 0 0 0 ]
+                    }
+                  }
+                }
+              ]
+              boundingObject Pose {
+                translation 0.021 0 0
+                rotation 0 1 0 1.570796
+                children [
+                  Cylinder {
+                    height 0.042
+                    radius 0.014
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.07
+                centerOfMass [ 0.021 0 0 ]
+                inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+              }
+            }
+          }
+        ]
+      }
+      # 4-DoF Front Crane Arm + 3-Finger Adaptive Gripper
+      Pose {
+        translation 0.075 0 0.03
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor 0 0 0
+              position 0
+              dampingConstant 0.1
+              staticFriction 0.02
+            }
+            device [
+              RotationalMotor {
+                name "crane_base_yaw_joint"
+                minPosition -3.14159
+                maxPosition 3.14159
+                maxVelocity 3.5
+                maxTorque 2.94
+                controlPID 10 0 0
+              }
+              PositionSensor {
+                name "crane_base_yaw_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              name "crane_turret_link"
+              translation 0 0 0
+              rotation 0 0 1 0
+              children [
+                Pose {
+                  translation 0 0 0.0175
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.88 0.56 0.12
+                        roughness 0.45
+                        metalness 0.25
+                      }
+                      geometry Cylinder {
+                        height 0.035
+                        radius 0.03
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 -1 0
+                    anchor 0 0 0.035
+                    position 1.35
+                    dampingConstant 0.1
+                    staticFriction 0.02
+                  }
+                  device [
+                    RotationalMotor {
+                      name "crane_boom_pitch_joint"
+                      minPosition -0.5236
+                      maxPosition 2.0944
+                      maxVelocity 3.5
+                      maxTorque 2.94
+                      controlPID 10 0 0
+                    }
+                    PositionSensor {
+                      name "crane_boom_pitch_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    name "crane_boom_link"
+                    translation 0 0 0.035
+                    rotation 0 -1 0 1.35
+                    children [
+                      Pose {
+                        translation 0.07 0 0
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.88 0.56 0.12
+                              roughness 0.45
+                              metalness 0.25
+                            }
+                            geometry Box {
+                              size 0.14 0.02 0.024
+                            }
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 -1 0
+                          anchor 0.14 0 0
+                          position -2.35
+                          dampingConstant 0.1
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "crane_stick_pitch_joint"
+                            minPosition -2.618
+                            maxPosition 0.6981
+                            maxVelocity 3.5
+                            maxTorque 2.94
+                            controlPID 10 0 0
+                          }
+                          PositionSensor {
+                            name "crane_stick_pitch_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          name "crane_stick_link"
+                          translation 0.14 0 0
+                          rotation 0 1 0 2.35
+                          children [
+                            Pose {
+                              translation 0.065 0 0
+                              children [
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.14 0.16 0.19
+                                    roughness 0.5
+                                    metalness 0.2
+                                  }
+                                  geometry Box {
+                                    size 0.13 0.018 0.0216
+                                  }
+                                }
+                              ]
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                axis 0 -1 0
+                                anchor 0.13 0 0
+                                position -0.57
+                                dampingConstant 0.1
+                                staticFriction 0.02
+                              }
+                              device [
+                                RotationalMotor {
+                                  name "crane_wrist_pitch_joint"
+                                  minPosition -2.0944
+                                  maxPosition 2.0944
+                                  maxVelocity 3.5
+                                  maxTorque 2.94
+                                  controlPID 10 0 0
+                                }
+                                PositionSensor {
+                                  name "crane_wrist_pitch_joint_sensor"
+                                }
+                              ]
+                              endPoint Solid {
+                                name "crane_wrist_link"
+                                translation 0.13 0 0
+                                rotation 0 1 0 0.57
+                                children [
+                                  Pose {
+                                    translation 0.0275 0 0
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance {
+                                          baseColor 0.42 0.46 0.50
+                                          roughness 0.38
+                                          metalness 0.55
+                                        }
+                                        geometry Box {
+                                          size 0.055 0.017 0.0204
+                                        }
+                                      }
+                                    ]
+                                  }
+                                  Pose {
+                                    translation 0.066 0 0
+                                    rotation 0 1 0 1.570796
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance {
+                                          baseColor 0.14 0.16 0.19
+                                          roughness 0.5
+                                          metalness 0.2
+                                        }
+                                        geometry Cylinder {
+                                          height 0.022
+                                          radius 0.028
+                                        }
+                                      }
+                                    ]
+                                  }
+                              Pose {
+                                translation 0.077 0 0
+                                rotation 0 0 1 0
+                                children [
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0 1 0
+                                      anchor 0 0 0.024
+                                      position -0.2
+                                      dampingConstant 0.04
+                                      staticFriction 0.01
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "gripper_finger_1_proximal_joint"
+                                        minPosition -0.85
+                                        maxPosition 0.04
+                                        maxVelocity 4
+                                        maxTorque 2.94
+                                        controlPID 10 0 0
+                                      }
+                                      PositionSensor {
+                                        name "gripper_finger_1_proximal_joint_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      name "gripper_finger_1_proximal_link"
+                                      translation 0 0 0.024
+                                      rotation 0 -1 0 0.2
+                                      children [
+                                        Pose {
+                                          translation 0.021 0 0
+                                          children [
+                                            Shape {
+                                              appearance PBRAppearance {
+                                                baseColor 0.88 0.56 0.12
+                                                roughness 0.45
+                                                metalness 0.2
+                                              }
+                                              geometry Box {
+                                                size 0.042 0.01 0.008
+                                              }
+                                            }
+                                          ]
+                                        }
+                                        HingeJoint {
+                                          jointParameters HingeJointParameters {
+                                            axis 0 1 0
+                                            anchor 0.042 0 0
+                                            position 0.34
+                                            dampingConstant 0.03
+                                            staticFriction 0.01
+                                          }
+                                          device [
+                                            RotationalMotor {
+                                              name "gripper_finger_1_distal_joint"
+                                              minPosition -0.0175
+                                              maxPosition 0.472
+                                              maxVelocity 4
+                                              maxTorque 2.94
+                                              controlPID 10 0 0
+                                            }
+                                            PositionSensor {
+                                              name "gripper_finger_1_distal_joint_sensor"
+                                            }
+                                          ]
+                                          endPoint Solid {
+                                            name "gripper_finger_1_distal_link"
+                                            translation 0.042 0 0
+                                            rotation 0 1 0 0.34
+                                            contactMaterial "tpu_finger"
+                                            children [
+                                              Pose {
+                                                translation 0.016 0 0
+                                                children [
+                                                  Shape {
+                                                    appearance PBRAppearance {
+                                                      baseColor 0.08 0.08 0.09
+                                                      roughness 0.9
+                                                      metalness 0.0
+                                                    }
+                                                    geometry Box {
+                                                      size 0.032 0.009 0.0068
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                            boundingObject Pose {
+                                              translation 0.016 0 0
+                                              children [
+                                                Box {
+                                                  size 0.032 0.009 0.0068
+                                                }
+                                              ]
+                                            }
+                                            physics Physics {
+                                              density -1
+                                              mass 0.008
+                                              centerOfMass [ 0.016 0 0 ]
+                                              inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+                                            }
+                                          }
+                                        }
+                                      ]
+                                      boundingObject Pose {
+                                        translation 0.021 0 0
+                                        children [
+                                          Box {
+                                            size 0.042 0.01 0.008
+                                          }
+                                        ]
+                                      }
+                                      physics Physics {
+                                        density -1
+                                        mass 0.01
+                                        centerOfMass [ 0.021 0 0 ]
+                                        inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                              Pose {
+                                translation 0.077 0 0
+                                rotation 1 0 0 2.094395
+                                children [
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0 1 0
+                                      anchor 0 0 0.024
+                                      position -0.2
+                                      dampingConstant 0.04
+                                      staticFriction 0.01
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "gripper_finger_2_proximal_joint"
+                                        minPosition -0.85
+                                        maxPosition 0.04
+                                        maxVelocity 4
+                                        maxTorque 2.94
+                                        controlPID 10 0 0
+                                      }
+                                      PositionSensor {
+                                        name "gripper_finger_2_proximal_joint_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      name "gripper_finger_2_proximal_link"
+                                      translation 0 0 0.024
+                                      rotation 0 -1 0 0.2
+                                      children [
+                                        Pose {
+                                          translation 0.021 0 0
+                                          children [
+                                            Shape {
+                                              appearance PBRAppearance {
+                                                baseColor 0.88 0.56 0.12
+                                                roughness 0.45
+                                                metalness 0.2
+                                              }
+                                              geometry Box {
+                                                size 0.042 0.01 0.008
+                                              }
+                                            }
+                                          ]
+                                        }
+                                        HingeJoint {
+                                          jointParameters HingeJointParameters {
+                                            axis 0 1 0
+                                            anchor 0.042 0 0
+                                            position 0.34
+                                            dampingConstant 0.03
+                                            staticFriction 0.01
+                                          }
+                                          device [
+                                            RotationalMotor {
+                                              name "gripper_finger_2_distal_joint"
+                                              minPosition -0.0175
+                                              maxPosition 0.472
+                                              maxVelocity 4
+                                              maxTorque 2.94
+                                              controlPID 10 0 0
+                                            }
+                                            PositionSensor {
+                                              name "gripper_finger_2_distal_joint_sensor"
+                                            }
+                                          ]
+                                          endPoint Solid {
+                                            name "gripper_finger_2_distal_link"
+                                            translation 0.042 0 0
+                                            rotation 0 1 0 0.34
+                                            contactMaterial "tpu_finger"
+                                            children [
+                                              Pose {
+                                                translation 0.016 0 0
+                                                children [
+                                                  Shape {
+                                                    appearance PBRAppearance {
+                                                      baseColor 0.08 0.08 0.09
+                                                      roughness 0.9
+                                                      metalness 0.0
+                                                    }
+                                                    geometry Box {
+                                                      size 0.032 0.009 0.0068
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                            boundingObject Pose {
+                                              translation 0.016 0 0
+                                              children [
+                                                Box {
+                                                  size 0.032 0.009 0.0068
+                                                }
+                                              ]
+                                            }
+                                            physics Physics {
+                                              density -1
+                                              mass 0.008
+                                              centerOfMass [ 0.016 0 0 ]
+                                              inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+                                            }
+                                          }
+                                        }
+                                      ]
+                                      boundingObject Pose {
+                                        translation 0.021 0 0
+                                        children [
+                                          Box {
+                                            size 0.042 0.01 0.008
+                                          }
+                                        ]
+                                      }
+                                      physics Physics {
+                                        density -1
+                                        mass 0.01
+                                        centerOfMass [ 0.021 0 0 ]
+                                        inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                              Pose {
+                                translation 0.077 0 0
+                                rotation 1 0 0 4.18879
+                                children [
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0 1 0
+                                      anchor 0 0 0.024
+                                      position -0.2
+                                      dampingConstant 0.04
+                                      staticFriction 0.01
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "gripper_finger_3_proximal_joint"
+                                        minPosition -0.85
+                                        maxPosition 0.04
+                                        maxVelocity 4
+                                        maxTorque 2.94
+                                        controlPID 10 0 0
+                                      }
+                                      PositionSensor {
+                                        name "gripper_finger_3_proximal_joint_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      name "gripper_finger_3_proximal_link"
+                                      translation 0 0 0.024
+                                      rotation 0 -1 0 0.2
+                                      children [
+                                        Pose {
+                                          translation 0.021 0 0
+                                          children [
+                                            Shape {
+                                              appearance PBRAppearance {
+                                                baseColor 0.88 0.56 0.12
+                                                roughness 0.45
+                                                metalness 0.2
+                                              }
+                                              geometry Box {
+                                                size 0.042 0.01 0.008
+                                              }
+                                            }
+                                          ]
+                                        }
+                                        HingeJoint {
+                                          jointParameters HingeJointParameters {
+                                            axis 0 1 0
+                                            anchor 0.042 0 0
+                                            position 0.34
+                                            dampingConstant 0.03
+                                            staticFriction 0.01
+                                          }
+                                          device [
+                                            RotationalMotor {
+                                              name "gripper_finger_3_distal_joint"
+                                              minPosition -0.0175
+                                              maxPosition 0.472
+                                              maxVelocity 4
+                                              maxTorque 2.94
+                                              controlPID 10 0 0
+                                            }
+                                            PositionSensor {
+                                              name "gripper_finger_3_distal_joint_sensor"
+                                            }
+                                          ]
+                                          endPoint Solid {
+                                            name "gripper_finger_3_distal_link"
+                                            translation 0.042 0 0
+                                            rotation 0 1 0 0.34
+                                            contactMaterial "tpu_finger"
+                                            children [
+                                              Pose {
+                                                translation 0.016 0 0
+                                                children [
+                                                  Shape {
+                                                    appearance PBRAppearance {
+                                                      baseColor 0.08 0.08 0.09
+                                                      roughness 0.9
+                                                      metalness 0.0
+                                                    }
+                                                    geometry Box {
+                                                      size 0.032 0.009 0.0068
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                            boundingObject Pose {
+                                              translation 0.016 0 0
+                                              children [
+                                                Box {
+                                                  size 0.032 0.009 0.0068
+                                                }
+                                              ]
+                                            }
+                                            physics Physics {
+                                              density -1
+                                              mass 0.008
+                                              centerOfMass [ 0.016 0 0 ]
+                                              inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+                                            }
+                                          }
+                                        }
+                                      ]
+                                      boundingObject Pose {
+                                        translation 0.021 0 0
+                                        children [
+                                          Box {
+                                            size 0.042 0.01 0.008
+                                          }
+                                        ]
+                                      }
+                                      physics Physics {
+                                        density -1
+                                        mass 0.01
+                                        centerOfMass [ 0.021 0 0 ]
+                                        inertiaMatrix [ 0.00002 0.00002 0.00002 0 0 0 ]
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                                ]
+                                boundingObject Group {
+                                  children [
+                                    Pose {
+                                      translation 0.0275 0 0
+                                      children [
+                                        Box {
+                                          size 0.055 0.017 0.0204
+                                        }
+                                      ]
+                                    }
+                                    Pose {
+                                      translation 0.066 0 0
+                                      rotation 0 1 0 1.570796
+                                      children [
+                                        Cylinder {
+                                          height 0.022
+                                          radius 0.028
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                                physics Physics {
+                                  density -1
+                                  mass 0.135
+                                  centerOfMass [ 0.03575 0 0 ]
+                                  inertiaMatrix [ 0.000071 0.000102 0.000102 0 0 0 ]
+                                }
+                              }
+                            }
+                          ]
+                          boundingObject Pose {
+                            translation 0.065 0 0
+                            children [
+                              Box {
+                                size 0.13 0.018 0.0216
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.085
+                            centerOfMass [ 0.065 0 0 ]
+                            inertiaMatrix [ 0.000031 0.000123 0.000122 0 0 0 ]
+                          }
+                        }
+                      }
+                    ]
+                    boundingObject Pose {
+                      translation 0.07 0 0
+                      children [
+                        Box {
+                          size 0.14 0.02 0.024
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.095
+                      centerOfMass [ 0.07 0 0 ]
+                      inertiaMatrix [ 0.00004 0.00016 0.000158 0 0 0 ]
+                    }
+                  }
+                }
+              ]
+              boundingObject Pose {
+                translation 0 0 0.0175
+                children [
+                  Cylinder {
+                    height 0.035
+                    radius 0.03
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.085
+                centerOfMass [ 0 0 0.0175 ]
+                inertiaMatrix [ 0.000028 0.000028 0.000038 0 0 0 ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+    boundingObject Group {
+      children [
+        Box {
+          size 0.24 0.18 0.06
+        }
+        Pose {
+          translation -0.05 0 0.032
+          children [ Box { size 0.14 0.15 0.004 } ]
+        }
+        Pose {
+          translation 0.018 0 0.075
+          children [ Box { size 0.004 0.15 0.09 } ]
+        }
+        Pose {
+          translation -0.118 0 0.075
+          children [ Box { size 0.004 0.15 0.09 } ]
+        }
+        Pose {
+          translation -0.05 0.073 0.075
+          children [ Box { size 0.14 0.004 0.09 } ]
+        }
+        Pose {
+          translation -0.05 -0.073 0.075
+          children [ Box { size 0.14 0.004 0.09 } ]
+        }
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 1.825
+      centerOfMass [ 0.008249 0 0.004948 ]
+      inertiaMatrix [ 0.006604 0.010437 0.013687 0 0 0 ]
+    }
+  }
+}

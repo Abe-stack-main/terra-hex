@@ -11,6 +11,7 @@ and PickAndStow planning to the mandatory ROS 2 interfaces in AGENTS.md:
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 import threading
 import time
@@ -103,6 +104,10 @@ class TerraManipulationNode(Node):
         # Shared state protected by lock between action server thread and 50 Hz control timer
         self._lock = threading.Lock()
         self._current_angles: CraneJointAngles = self._kin.stowed_pose
+        self._manual_target_angles: CraneJointAngles = self._kin.stowed_pose
+        self._velocity_scale: float = max(0.1, min(1.0, float(self.get_parameter("velocity_scale").value)))
+        self._default_grasp_pitch_rad: float = float(self.get_parameter("default_grasp_pitch_rad").value)
+        self._default_drop_pitch_rad: float = float(self.get_parameter("default_drop_pitch_rad").value)
         self._executor: PickAndStowExecutor | None = None
         self._last_snapshot: ExecutionSnapshot | None = None
         self._active_goal_busy: bool = False
@@ -121,6 +126,9 @@ class TerraManipulationNode(Node):
         self._crane_cmd_pub = self.create_publisher(
             Float64MultiArray, "/terra/crane_joint_commands", 10
         )
+        self._tcp_pose_pub = self.create_publisher(
+            Float64MultiArray, "/manipulation/tcp_pose", 10
+        )
         self._payload_pub = self.create_publisher(PayloadState, "/payload/state", 10)
         self._joint_state_pub = (
             self.create_publisher(JointState, "/joint_states", 10)
@@ -131,6 +139,15 @@ class TerraManipulationNode(Node):
             self.create_publisher(MarkerArray, "/manipulation/markers", 10)
             if self._enable_markers
             else None
+        )
+
+        # Subscribers: manual Cartesian/preset crane teleop
+        self.create_subscription(
+            Float64MultiArray,
+            "/manipulation/teleop_cmd",
+            self._on_teleop_cmd,
+            10,
+            callback_group=self._cb_group,
         )
 
         # Action Server: mandatory interface contract from AGENTS.md
@@ -154,11 +171,106 @@ class TerraManipulationNode(Node):
             self._publish_payload_state,
             callback_group=self._cb_group,
         )
+        self._tcp_timer = self.create_timer(
+            0.1,
+            self._publish_tcp_pose,
+            callback_group=self._cb_group,
+        )
 
         self.get_logger().info(
             f"TERRA-HEX manipulation node started ({self._control_rate_hz:.0f} Hz, "
             f"action=/manipulation/pick_and_stow, config={cfg_path.name})"
         )
+
+    def _ready_hover_angles(self) -> CraneJointAngles:
+        """Scale-invariant forward ready hover pose over ground ahead of nose."""
+        reach = self._kin.l_boom + self._kin.l_stick
+        target = (
+            self._kin.mount_x + 0.72 * reach,
+            self._kin.mount_y,
+            -0.55 * self._kin.base_link_z,
+        )
+        return self._kin.inverse_kinematics(
+            target,
+            pitch=self._default_grasp_pitch_rad,
+            allow_pitch_search=True,
+            check_collision=True,
+            allow_ground_contact=True,
+        )
+
+    def _on_teleop_cmd(self, msg: Float64MultiArray) -> None:
+        """Handle manual Cartesian TCP jog or preset command when no action is running.
+
+        Payload formats:
+          - Mode 0 (Cartesian): [0.0, x, y, z, pitch_rad, gripper_pos]
+          - Mode 1 (Preset):    [1.0, preset_id, gripper_pos]
+              preset_id: 0=STOW, 1=READY, 2=CARGO_DROP
+        """
+        data = list(msg.data)
+        if not data or any(not math.isfinite(float(v)) for v in data):
+            return
+
+        mode = int(round(float(data[0])))
+        with self._lock:
+            if self._executor is not None and not self._executor.done:
+                return
+
+        try:
+            if mode == 0 and len(data) >= 6:
+                target_xyz = (float(data[1]), float(data[2]), float(data[3]))
+                pitch_rad = float(data[4])
+                grip_pos = float(data[5])
+                angles = self._kin.inverse_kinematics(
+                    target_xyz,
+                    pitch=pitch_rad,
+                    allow_pitch_search=True,
+                    check_collision=True,
+                    allow_ground_contact=True,
+                )
+                with self._lock:
+                    self._manual_target_angles = angles
+                    self._gripper.command_position(grip_pos)
+            elif mode == 1 and len(data) >= 3:
+                preset = int(round(float(data[1])))
+                grip_pos = float(data[2])
+                if preset == 0:
+                    angles = self._kin.stowed_pose
+                elif preset == 1:
+                    angles = self._ready_hover_angles()
+                elif preset == 2:
+                    angles = self._kin.inverse_kinematics(
+                        self._kin.cargo_drop_target,
+                        pitch=self._default_drop_pitch_rad,
+                        allow_pitch_search=True,
+                        check_collision=True,
+                    )
+                else:
+                    return
+                with self._lock:
+                    self._manual_target_angles = angles
+                    self._gripper.command_position(grip_pos)
+        except CraneIKUnreachableError as exc:
+            self.get_logger().warn(f"Manual teleop target unreachable: {exc}")
+
+    def _slew_towards(self, current: CraneJointAngles, target: CraneJointAngles, dt: float) -> CraneJointAngles:
+        max_step = self._kin.servo_velocity_limit * self._velocity_scale * max(1e-4, dt)
+        vals: list[float] = []
+        for c, t in zip(current.as_tuple(), target.as_tuple()):
+            diff = t - c
+            if abs(diff) <= max_step:
+                vals.append(t)
+            else:
+                vals.append(c + math.copysign(max_step, diff))
+        return CraneJointAngles(vals[0], vals[1], vals[2], vals[3])
+
+    def _publish_tcp_pose(self) -> None:
+        with self._lock:
+            fk = self._kin.forward_kinematics(self._current_angles)
+            grip_pos = float(self._gripper.position)
+            busy = 1.0 if (self._executor is not None and not self._executor.done) else 0.0
+        msg = Float64MultiArray()
+        msg.data = [fk.x, fk.y, fk.z, fk.pitch, grip_pos, busy]
+        self._tcp_pose_pub.publish(msg)
 
     def _transform_target_to_base_link(self, pose_stamped: PoseStamped) -> tuple[float, float, float]:
         frame = (pose_stamped.header.frame_id or "base_link").strip().lstrip("/")
@@ -313,8 +425,12 @@ class TerraManipulationNode(Node):
                     object_present=True,
                 )
                 self._current_angles = snap.crane_angles
+                self._manual_target_angles = snap.crane_angles
                 self._last_snapshot = snap
             else:
+                self._current_angles = self._slew_towards(
+                    self._current_angles, self._manual_target_angles, dt
+                )
                 self._gripper.step(dt)
 
             angles = self._current_angles

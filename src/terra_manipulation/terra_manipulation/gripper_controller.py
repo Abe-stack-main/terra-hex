@@ -216,6 +216,14 @@ class GripperController:
         self._state = GripperState.OPENING if self._target_position < self._position else GripperState.CLOSING
         return self._target_position
 
+    def command_position(self, q_proximal: float) -> float:
+        """Command gripper directly to a clamped proximal angle (for manual teleop)."""
+        self._grasp_mode = False
+        self._sim_object_diameter_m = None
+        self._target_position = _clamp(float(q_proximal), self.proximal_lower, self.proximal_upper)
+        self._state = GripperState.OPENING if self._target_position < self._position else GripperState.CLOSING
+        return self._target_position
+
     def command_grasp(
         self,
         expected_diameter_m: float | None = None,
