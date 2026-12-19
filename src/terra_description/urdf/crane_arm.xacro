@@ -1,0 +1,284 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Single finger macro for the 3-finger 120-deg symmetric adaptive underactuated gripper -->
+  <xacro:macro name="terra_gripper_finger" params="index roll_angle is_master gripper">
+    <xacro:property name="l_prox" value="${gripper['proximal_length']}"/>
+    <xacro:property name="l_dist" value="${gripper['distal_length']}"/>
+    <xacro:property name="f_w" value="${gripper['finger_width']}"/>
+    <xacro:property name="f_t" value="${gripper['finger_thickness']}"/>
+
+    <!-- Radial finger mount rotated around +X approach axis -->
+    <joint name="gripper_finger_${index}_mount_joint" type="fixed">
+      <parent link="gripper_base_link"/>
+      <child link="gripper_finger_${index}_mount_link"/>
+      <origin xyz="${gripper['palm_length']} 0.0 0.0" rpy="${roll_angle} 0.0 0.0"/>
+    </joint>
+    <link name="gripper_finger_${index}_mount_link"/>
+
+    <!-- Proximal phalanx (+Y axis closes inward toward -Z centerline) -->
+    <joint name="gripper_finger_${index}_proximal_joint" type="revolute">
+      <parent link="gripper_finger_${index}_mount_link"/>
+      <child link="gripper_finger_${index}_proximal_link"/>
+      <origin xyz="0.0 0.0 ${gripper['finger_radial_offset']}" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 1 0"/>
+      <limit
+        lower="${gripper['proximal_lower']}"
+        upper="${gripper['proximal_upper']}"
+        effort="${gripper['effort_limit']}"
+        velocity="${gripper['velocity_limit']}"/>
+      <xacro:unless value="${is_master}">
+        <mimic joint="gripper_finger_1_proximal_joint" multiplier="1.0" offset="0.0"/>
+      </xacro:unless>
+      <dynamics damping="0.04" friction="0.01"/>
+    </joint>
+
+    <link name="gripper_finger_${index}_proximal_link">
+      <xacro:box_inertia m="${gripper['proximal_mass']}" x="${l_prox}" y="${f_w}" z="${f_t}">
+        <origin xyz="${l_prox/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+      <visual>
+        <origin xyz="${l_prox/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${l_prox} ${f_w} ${f_t}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+      <collision>
+        <origin xyz="${l_prox/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${l_prox} ${f_w} ${f_t}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Distal phalanx (passively tendon-coupled via mimic joint) -->
+    <joint name="gripper_finger_${index}_distal_joint" type="revolute">
+      <parent link="gripper_finger_${index}_proximal_link"/>
+      <child link="gripper_finger_${index}_distal_link"/>
+      <origin xyz="${l_prox} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 1 0"/>
+      <limit
+        lower="${gripper['proximal_lower'] * gripper['distal_mimic_multiplier'] + gripper['distal_mimic_offset']}"
+        upper="${gripper['proximal_upper'] * gripper['distal_mimic_multiplier'] + gripper['distal_mimic_offset']}"
+        effort="${gripper['effort_limit']}"
+        velocity="${gripper['velocity_limit']}"/>
+      <mimic
+        joint="gripper_finger_1_proximal_joint"
+        multiplier="${gripper['distal_mimic_multiplier']}"
+        offset="${gripper['distal_mimic_offset']}"/>
+      <dynamics damping="0.03" friction="0.01"/>
+    </joint>
+
+    <link name="gripper_finger_${index}_distal_link">
+      <xacro:box_inertia m="${gripper['distal_mass']}" x="${l_dist}" y="${f_w * 0.9}" z="${f_t * 0.85}">
+        <origin xyz="${l_dist/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+      <visual>
+        <origin xyz="${l_dist/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${l_dist} ${f_w * 0.9} ${f_t * 0.85}"/>
+        </geometry>
+        <material name="terra_rubber"/>
+      </visual>
+      <collision>
+        <origin xyz="${l_dist/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${l_dist} ${f_w * 0.9} ${f_t * 0.85}"/>
+        </geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <!-- 4-DoF Crane Manipulator Arm + 3-Finger Adaptive Gripper -->
+  <xacro:macro name="terra_crane_and_gripper" params="crane gripper">
+
+    <!-- 1. Turret Yaw -->
+    <joint name="crane_base_yaw_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="crane_turret_link"/>
+      <origin xyz="${crane['mount_x']} ${crane['mount_y']} ${crane['mount_z']}" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 0 1"/>
+      <limit
+        lower="${crane['limits']['base_yaw_lower']}"
+        upper="${crane['limits']['base_yaw_upper']}"
+        effort="${crane['servo_effort_limit']}"
+        velocity="${crane['servo_velocity_limit']}"/>
+      <dynamics damping="${crane['joint_damping']}" friction="${crane['joint_friction']}"/>
+    </joint>
+
+    <link name="crane_turret_link">
+      <xacro:cylinder_inertia m="${crane['turret_mass']}" r="${crane['turret_radius']}" h="${crane['turret_height']}">
+        <origin xyz="0.0 0.0 ${crane['turret_height']/2.0}" rpy="0.0 0.0 0.0"/>
+      </xacro:cylinder_inertia>
+      <visual>
+        <origin xyz="0.0 0.0 ${crane['turret_height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${crane['turret_radius']}" length="${crane['turret_height']}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+      <collision>
+        <origin xyz="0.0 0.0 ${crane['turret_height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${crane['turret_radius']}" length="${crane['turret_height']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- 2. Boom Pitch (-Y axis: positive raises boom UP) -->
+    <joint name="crane_boom_pitch_joint" type="revolute">
+      <parent link="crane_turret_link"/>
+      <child link="crane_boom_link"/>
+      <origin xyz="0.0 0.0 ${crane['turret_height']}" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 -1 0"/>
+      <limit
+        lower="${crane['limits']['boom_pitch_lower']}"
+        upper="${crane['limits']['boom_pitch_upper']}"
+        effort="${crane['servo_effort_limit']}"
+        velocity="${crane['servo_velocity_limit']}"/>
+      <dynamics damping="${crane['joint_damping']}" friction="${crane['joint_friction']}"/>
+    </joint>
+
+    <link name="crane_boom_link">
+      <xacro:box_inertia
+        m="${crane['boom_mass']}"
+        x="${crane['l_boom']}"
+        y="${crane['link_thickness']}"
+        z="${crane['link_width']}">
+        <origin xyz="${crane['l_boom']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+      <visual>
+        <origin xyz="${crane['l_boom']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${crane['l_boom']} ${crane['link_thickness']} ${crane['link_width']}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+      <collision>
+        <origin xyz="${crane['l_boom']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${crane['l_boom']} ${crane['link_thickness']} ${crane['link_width']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- 3. Stick Pitch -->
+    <joint name="crane_stick_pitch_joint" type="revolute">
+      <parent link="crane_boom_link"/>
+      <child link="crane_stick_link"/>
+      <origin xyz="${crane['l_boom']} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 -1 0"/>
+      <limit
+        lower="${crane['limits']['stick_pitch_lower']}"
+        upper="${crane['limits']['stick_pitch_upper']}"
+        effort="${crane['servo_effort_limit']}"
+        velocity="${crane['servo_velocity_limit']}"/>
+      <dynamics damping="${crane['joint_damping']}" friction="${crane['joint_friction']}"/>
+    </joint>
+
+    <link name="crane_stick_link">
+      <xacro:box_inertia
+        m="${crane['stick_mass']}"
+        x="${crane['l_stick']}"
+        y="${crane['link_thickness'] * 0.9}"
+        z="${crane['link_width'] * 0.9}">
+        <origin xyz="${crane['l_stick']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+      <visual>
+        <origin xyz="${crane['l_stick']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${crane['l_stick']} ${crane['link_thickness'] * 0.9} ${crane['link_width'] * 0.9}"/>
+        </geometry>
+        <material name="terra_carbon"/>
+      </visual>
+      <collision>
+        <origin xyz="${crane['l_stick']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${crane['l_stick']} ${crane['link_thickness'] * 0.9} ${crane['link_width'] * 0.9}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- 4. Wrist Pitch -->
+    <joint name="crane_wrist_pitch_joint" type="revolute">
+      <parent link="crane_stick_link"/>
+      <child link="crane_wrist_link"/>
+      <origin xyz="${crane['l_stick']} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 -1 0"/>
+      <limit
+        lower="${crane['limits']['wrist_pitch_lower']}"
+        upper="${crane['limits']['wrist_pitch_upper']}"
+        effort="${crane['servo_effort_limit']}"
+        velocity="${crane['servo_velocity_limit']}"/>
+      <dynamics damping="${crane['joint_damping']}" friction="${crane['joint_friction']}"/>
+    </joint>
+
+    <link name="crane_wrist_link">
+      <xacro:box_inertia
+        m="${crane['wrist_mass']}"
+        x="${crane['l_wrist']}"
+        y="${crane['link_thickness'] * 0.85}"
+        z="${crane['link_width'] * 0.85}">
+        <origin xyz="${crane['l_wrist']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+      <visual>
+        <origin xyz="${crane['l_wrist']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${crane['l_wrist']} ${crane['link_thickness'] * 0.85} ${crane['link_width'] * 0.85}"/>
+        </geometry>
+        <material name="terra_steel"/>
+      </visual>
+      <collision>
+        <origin xyz="${crane['l_wrist']/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${crane['l_wrist']} ${crane['link_thickness'] * 0.85} ${crane['link_width'] * 0.85}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Gripper Palm Mount -->
+    <joint name="gripper_base_joint" type="fixed">
+      <parent link="crane_wrist_link"/>
+      <child link="gripper_base_link"/>
+      <origin xyz="${crane['l_wrist']} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <link name="gripper_base_link">
+      <xacro:cylinder_inertia
+        m="${gripper['palm_mass']}"
+        r="${gripper['palm_radius']}"
+        h="${gripper['palm_length']}">
+        <origin xyz="${gripper['palm_length']/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+      </xacro:cylinder_inertia>
+      <visual>
+        <origin xyz="${gripper['palm_length']/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+        <geometry>
+          <cylinder radius="${gripper['palm_radius']}" length="${gripper['palm_length']}"/>
+        </geometry>
+        <material name="terra_carbon"/>
+      </visual>
+      <collision>
+        <origin xyz="${gripper['palm_length']/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+        <geometry>
+          <cylinder radius="${gripper['palm_radius']}" length="${gripper['palm_length']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- 3 Adaptive Fingers at 120-deg Radial Symmetry -->
+    <xacro:terra_gripper_finger index="1" roll_angle="0.0" is_master="true" gripper="${gripper}"/>
+    <xacro:terra_gripper_finger index="2" roll_angle="${2.0*pi/3.0}" is_master="false" gripper="${gripper}"/>
+    <xacro:terra_gripper_finger index="3" roll_angle="${4.0*pi/3.0}" is_master="false" gripper="${gripper}"/>
+
+    <!-- Grasp Tool Center Point (TCP) -->
+    <joint name="gripper_tcp_joint" type="fixed">
+      <parent link="gripper_base_link"/>
+      <child link="gripper_tcp_link"/>
+      <origin xyz="${gripper['tcp_offset_x']} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </joint>
+    <link name="gripper_tcp_link"/>
+
+  </xacro:macro>
+
+</robot>

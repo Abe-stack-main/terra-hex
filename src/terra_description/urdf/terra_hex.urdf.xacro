@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="terra_hex">
+
+  <!-- Scale-invariant configuration file (swap for Phase B truck-scale parameters) -->
+  <xacro:arg name="config_file" default="$(find terra_description)/config/dimensions_05m.yaml"/>
+  <xacro:property name="cfg" value="${xacro.load_yaml('$(arg config_file)')}"/>
+
+  <xacro:include filename="$(find terra_description)/urdf/inertial_macros.xacro"/>
+  <xacro:include filename="$(find terra_description)/urdf/chassis_and_bay.xacro"/>
+  <xacro:include filename="$(find terra_description)/urdf/leg_macro.xacro"/>
+  <xacro:include filename="$(find terra_description)/urdf/crane_arm.xacro"/>
+
+  <!-- Chassis, Rear Cargo Bay, and Sensors -->
+  <xacro:terra_chassis_and_bay
+    chassis="${cfg['chassis']}"
+    cargo="${cfg['cargo_bay']}"
+    sensors="${cfg['sensors']}"/>
+
+  <!-- 6 x 3-DoF Sprawling Insectoid Legs -->
+  <xacro:terra_leg prefix="fl" mount="${cfg['legs']['mounts']['fl']}" legs="${cfg['legs']}"/>
+  <xacro:terra_leg prefix="ml" mount="${cfg['legs']['mounts']['ml']}" legs="${cfg['legs']}"/>
+  <xacro:terra_leg prefix="rl" mount="${cfg['legs']['mounts']['rl']}" legs="${cfg['legs']}"/>
+  <xacro:terra_leg prefix="fr" mount="${cfg['legs']['mounts']['fr']}" legs="${cfg['legs']}"/>
+  <xacro:terra_leg prefix="mr" mount="${cfg['legs']['mounts']['mr']}" legs="${cfg['legs']}"/>
+  <xacro:terra_leg prefix="rr" mount="${cfg['legs']['mounts']['rr']}" legs="${cfg['legs']}"/>
+
+  <!-- Front 4-DoF Crane Manipulator Arm & 3-Finger Adaptive Gripper -->
+  <xacro:terra_crane_and_gripper
+    crane="${cfg['crane']}"
+    gripper="${cfg['gripper']}"/>
+
+</robot>

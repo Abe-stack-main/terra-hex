@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Reusable 3-DoF RRR Sprawling Insectoid Leg Macro -->
+  <xacro:macro name="terra_leg" params="prefix mount legs">
+    <xacro:property name="l1" value="${legs['l1_coxa']}"/>
+    <xacro:property name="l2" value="${legs['l2_femur']}"/>
+    <xacro:property name="l3" value="${legs['l3_tibia']}"/>
+    <xacro:property name="r_foot" value="${legs['foot_radius']}"/>
+    <xacro:property name="l3_shaft" value="${l3 - r_foot}"/>
+
+    <!-- 1. Coxa yaw joint (Z-axis) -->
+    <joint name="${prefix}_coxa_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="${prefix}_coxa_link"/>
+      <origin xyz="${mount['x']} ${mount['y']} ${mount['z']}" rpy="0.0 0.0 ${mount['yaw']}"/>
+      <axis xyz="0 0 1"/>
+      <limit
+        lower="${legs['limits']['coxa_lower']}"
+        upper="${legs['limits']['coxa_upper']}"
+        effort="${legs['servo_effort_limit']}"
+        velocity="${legs['servo_velocity_limit']}"/>
+      <dynamics damping="${legs['joint_damping']}" friction="${legs['joint_friction']}"/>
+    </joint>
+
+    <link name="${prefix}_coxa_link">
+      <xacro:cylinder_inertia m="${legs['coxa_mass']}" r="${legs['coxa_radius']}" h="${l1}">
+        <origin xyz="${l1/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+      </xacro:cylinder_inertia>
+      <visual>
+        <origin xyz="${l1/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+        <geometry>
+          <cylinder radius="${legs['coxa_radius']}" length="${l1}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+      <collision>
+        <origin xyz="${l1/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+        <geometry>
+          <cylinder radius="${legs['coxa_radius']}" length="${l1}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- 2. Femur pitch joint (-Y axis: positive lifts knee UP) -->
+    <joint name="${prefix}_femur_joint" type="revolute">
+      <parent link="${prefix}_coxa_link"/>
+      <child link="${prefix}_femur_link"/>
+      <origin xyz="${l1} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 -1 0"/>
+      <limit
+        lower="${legs['limits']['femur_lower']}"
+        upper="${legs['limits']['femur_upper']}"
+        effort="${legs['servo_effort_limit']}"
+        velocity="${legs['servo_velocity_limit']}"/>
+      <dynamics damping="${legs['joint_damping']}" friction="${legs['joint_friction']}"/>
+    </joint>
+
+    <link name="${prefix}_femur_link">
+      <xacro:box_inertia
+        m="${legs['femur_mass']}"
+        x="${l2}"
+        y="${legs['femur_thickness']}"
+        z="${legs['femur_width']}">
+        <origin xyz="${l2/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+      <visual>
+        <origin xyz="${l2/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${l2} ${legs['femur_thickness']} ${legs['femur_width']}"/>
+        </geometry>
+        <material name="terra_carbon"/>
+      </visual>
+      <collision>
+        <origin xyz="${l2/2.0} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${l2} ${legs['femur_thickness']} ${legs['femur_width']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- 3. Tibia pitch joint (-Y axis: negative flexes tibia DOWN for knee-up posture) -->
+    <joint name="${prefix}_tibia_joint" type="revolute">
+      <parent link="${prefix}_femur_link"/>
+      <child link="${prefix}_tibia_link"/>
+      <origin xyz="${l2} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <axis xyz="0 -1 0"/>
+      <limit
+        lower="${legs['limits']['tibia_lower']}"
+        upper="${legs['limits']['tibia_upper']}"
+        effort="${legs['servo_effort_limit']}"
+        velocity="${legs['servo_velocity_limit']}"/>
+      <dynamics damping="${legs['joint_damping']}" friction="${legs['joint_friction']}"/>
+    </joint>
+
+    <link name="${prefix}_tibia_link">
+      <xacro:cylinder_inertia m="${legs['tibia_mass']}" r="${legs['tibia_radius']}" h="${l3_shaft}">
+        <origin xyz="${l3_shaft/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+      </xacro:cylinder_inertia>
+      <!-- Tibia strut -->
+      <visual>
+        <origin xyz="${l3_shaft/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+        <geometry>
+          <cylinder radius="${legs['tibia_radius']}" length="${l3_shaft}"/>
+        </geometry>
+        <material name="terra_steel"/>
+      </visual>
+      <!-- TPU 95A high-friction foot pad -->
+      <visual>
+        <origin xyz="${l3_shaft} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <sphere radius="${r_foot}"/>
+        </geometry>
+        <material name="terra_rubber"/>
+      </visual>
+      <collision>
+        <origin xyz="${l3_shaft/2.0} 0.0 0.0" rpy="0.0 ${pi/2.0} 0.0"/>
+        <geometry>
+          <cylinder radius="${legs['tibia_radius']}" length="${l3_shaft}"/>
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="${l3_shaft} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <sphere radius="${r_foot}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Exact ground contact tip frame -->
+    <joint name="${prefix}_foot_joint" type="fixed">
+      <parent link="${prefix}_tibia_link"/>
+      <child link="${prefix}_foot_link"/>
+      <origin xyz="${l3} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </joint>
+    <link name="${prefix}_foot_link"/>
+
+  </xacro:macro>
+
+</robot>

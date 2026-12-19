@@ -1,0 +1,162 @@
+# TERRA-HEX Phase A Prototype Physical & Kinematic Specification (0.50 m Cube)
+# Single source of truth for URDF/Xacro generation and downstream kinematics/control packages.
+# Scaling up to Phase B (light-truck utility scale) requires updating only this YAML file
+# and swapping terra_hw_bridge.
+
+envelope:
+  max_x: 0.500
+  max_y: 0.500
+  max_z: 0.500
+  max_stowed_z: 0.420
+
+chassis:
+  length: 0.240             # X extent (m)
+  width: 0.180              # Y extent (m)
+  height: 0.060             # Deck-to-deck outer height (m)
+  deck_thickness: 0.004     # 4 mm birch plywood / PETG / Al plate
+  ground_clearance: 0.115   # Nominal stance clearance beneath lower deck (m)
+  # base_link is placed at geometric center of twin-deck chassis:
+  # base_link_z = ground_clearance + height / 2 = 0.145 m
+  base_link_z: 0.145
+  upper_deck_z_local: 0.030 # +0.030 m relative to base_link (0.175 m above ground)
+  lower_deck_z_local: -0.030
+  standoff_radius: 0.005
+  mass: 1.380               # Decks + standoffs + Pi 5 + ESP32 + 3S LiPo + PDB + wiring (kg)
+
+cargo_bay:
+  length: 0.140             # X extent (m)
+  width: 0.150              # Y extent (m)
+  height: 0.090             # Z extent above upper deck (m)
+  wall_thickness: 0.004     # 4 mm PETG walls
+  # Flush with aft edge (-0.120 m): center X = -0.120 + 0.070 = -0.050 m
+  mount_x: -0.050
+  mount_y: 0.000
+  mount_z: 0.030            # Sits on upper deck top surface
+  mass: 0.220               # Removable PETG bin + dovetail latch (kg)
+  max_payload_mass: 1.500
+  # Drop target relative to base_link (above open bay center)
+  drop_target_x: -0.050
+  drop_target_y: 0.000
+  drop_target_z: 0.155
+
+sensors:
+  imu:
+    x: 0.000
+    y: 0.000
+    z: 0.000
+    mass: 0.015
+  lidar:
+    # Mounted low on front nose chin below upper deck so crane arm has unobstructed aft sweep
+    x: 0.125
+    y: 0.000
+    z: -0.012
+    radius: 0.020
+    height: 0.034
+    mass: 0.145
+  camera:
+    # Luxonis OAK-D Lite mounted on front edge of upper deck, pitched 15 deg downward
+    x: 0.122
+    y: 0.000
+    z: 0.018
+    pitch: 0.2618           # +15 deg downward tilt
+    length: 0.020
+    width: 0.091
+    height: 0.028
+    mass: 0.065
+
+legs:
+  l1_coxa: 0.042            # Coxa link length (m)
+  l2_femur: 0.105           # Femur link length (m)
+  l3_tibia: 0.145           # Tibia link length including foot pad radius (m)
+  nominal_radial_reach: 0.137
+  foot_radius: 0.010
+  coxa_radius: 0.014
+  femur_width: 0.024
+  femur_thickness: 0.020
+  tibia_radius: 0.011
+  # Mass per leg (3x STS3215 @ 55g = 165g + printed links/bearings/TPU pad ~65g = 230g/leg -> 1.38 kg total)
+  coxa_mass: 0.070
+  femur_mass: 0.095
+  tibia_mass: 0.065
+  servo_effort_limit: 2.94  # Feetech STS3215 stall torque @ 12 V (N*m)
+  servo_velocity_limit: 4.5 # rad/s (~0.23 s / 60 deg)
+  joint_damping: 0.08
+  joint_friction: 0.02
+  limits:
+    coxa_lower: -0.8727     # -50 deg
+    coxa_upper: 0.8727      # +50 deg
+    femur_lower: -1.3963    # -80 deg
+    femur_upper: 1.5708     # +90 deg
+    tibia_lower: -2.4435    # -140 deg (knee-up flexion)
+    tibia_upper: -0.2618    # -15 deg (prevent straight-leg singularity)
+  # Nominal standing joint angles (rad) for r_nom=0.137 m, z_hip=0.145 m
+  nominal_stance:
+    coxa: 0.0000
+    femur: -0.0033
+    tibia: -1.6365
+  # Hip mount positions relative to base_link (x, y, z) and radial yaw (rad)
+  mounts:
+    fl: {x: 0.120,  y: 0.065,  z: 0.0, yaw: 0.785398}    # +45 deg
+    ml: {x: 0.000,  y: 0.090,  z: 0.0, yaw: 1.570796}    # +90 deg
+    rl: {x: -0.120, y: 0.065,  z: 0.0, yaw: 2.356194}    # +135 deg
+    fr: {x: 0.120,  y: -0.065, z: 0.0, yaw: -0.785398}   # -45 deg
+    mr: {x: 0.000,  y: -0.090, z: 0.0, yaw: -1.570796}   # -90 deg
+    rr: {x: -0.120, y: -0.065, z: 0.0, yaw: -2.356194}   # -135 deg
+
+crane:
+  # Mounted on front-center reinforced turret ring ahead of cargo bay
+  mount_x: 0.075
+  mount_y: 0.000
+  mount_z: 0.030            # Upper deck top surface
+  turret_height: 0.035      # Boom pivot is at z = +0.065 m relative to base_link (0.210 m above ground)
+  turret_radius: 0.030
+  l_boom: 0.140
+  l_stick: 0.130
+  l_wrist: 0.055
+  link_width: 0.024
+  link_thickness: 0.020
+  # Masses (4x STS3215 + turret/boom/stick/wrist PETG structure)
+  turret_mass: 0.085
+  boom_mass: 0.095
+  stick_mass: 0.085
+  wrist_mass: 0.055
+  servo_effort_limit: 2.94
+  servo_velocity_limit: 3.5
+  joint_damping: 0.10
+  joint_friction: 0.02
+  limits:
+    base_yaw_lower: -3.14159
+    base_yaw_upper: 3.14159
+    boom_pitch_lower: -0.5236    # -30 deg
+    boom_pitch_upper: 2.0944     # +120 deg
+    stick_pitch_lower: -2.6180   # -150 deg
+    stick_pitch_upper: 0.6981    # +40 deg
+    wrist_pitch_lower: -2.0944   # -120 deg
+    wrist_pitch_upper: 2.0944    # +120 deg
+  # Compact folded stowed pose (<= 0.420 m above ground, within 0.500 m X/Y)
+  stowed_pose:
+    base_yaw: 0.0
+    boom_pitch: 1.350
+    stick_pitch: -2.350
+    wrist_pitch: -0.570
+
+gripper:
+  # 3-finger 120-deg symmetric adaptive underactuated claw
+  palm_radius: 0.028
+  palm_length: 0.022
+  palm_mass: 0.080          # Includes 1x STS3215 lead-screw/whiffletree drive
+  finger_radial_offset: 0.024
+  proximal_length: 0.042
+  distal_length: 0.032
+  finger_width: 0.010
+  finger_thickness: 0.008
+  proximal_mass: 0.010
+  distal_mass: 0.008
+  tcp_offset_x: 0.055       # Grasp center ahead of palm
+  effort_limit: 2.94
+  velocity_limit: 4.0
+  proximal_lower: -0.850    # Fully open (~160 mm wide aperture)
+  proximal_upper: 0.040     # Fully closed (tips meet cleanly without self-collision)
+  stowed_position: -0.200   # Compact ready pose for RViz startup & stowing
+  distal_mimic_multiplier: 0.55
+  distal_mimic_offset: 0.45

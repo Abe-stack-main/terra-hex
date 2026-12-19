@@ -1,0 +1,276 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="terra_chassis_and_bay" params="chassis cargo sensors">
+
+    <!-- Ground-projected root frame -->
+    <link name="base_footprint"/>
+
+    <joint name="base_footprint_to_base_link" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin xyz="0.0 0.0 ${chassis['base_link_z']}" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <!-- Twin-deck octagonal sandwich chassis -->
+    <link name="base_link">
+      <xacro:box_inertia
+        m="${chassis['mass']}"
+        x="${chassis['length']}"
+        y="${chassis['width']}"
+        z="${chassis['height']}">
+        <origin xyz="0.0 0.0 -0.005" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+
+      <!-- Upper deck plate (central rectangle + octagonal chamfer core) -->
+      <visual>
+        <origin xyz="0.0 0.0 ${chassis['upper_deck_z_local'] - chassis['deck_thickness']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${chassis['length']} ${chassis['width'] * 0.72} ${chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_carbon"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 0.0 ${chassis['upper_deck_z_local'] - chassis['deck_thickness']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${chassis['length'] * 0.72} ${chassis['width']} ${chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_carbon"/>
+      </visual>
+
+      <!-- Lower deck plate -->
+      <visual>
+        <origin xyz="0.0 0.0 ${chassis['lower_deck_z_local'] + chassis['deck_thickness']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${chassis['length']} ${chassis['width'] * 0.72} ${chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_carbon"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 0.0 ${chassis['lower_deck_z_local'] + chassis['deck_thickness']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${chassis['length'] * 0.72} ${chassis['width']} ${chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_carbon"/>
+      </visual>
+
+      <!-- Internal compute & 3S LiPo battery core -->
+      <visual>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${chassis['length'] * 0.62} ${chassis['width'] * 0.62} ${chassis['height'] - 2.0 * chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_steel"/>
+      </visual>
+
+      <!-- 4 corner M4 standoffs -->
+      <visual>
+        <origin xyz="${chassis['length']*0.35} ${chassis['width']*0.35} 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${chassis['standoff_radius']}" length="${chassis['height'] - 2.0 * chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+      <visual>
+        <origin xyz="${chassis['length']*0.35} ${-chassis['width']*0.35} 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${chassis['standoff_radius']}" length="${chassis['height'] - 2.0 * chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+      <visual>
+        <origin xyz="${-chassis['length']*0.35} ${chassis['width']*0.35} 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${chassis['standoff_radius']}" length="${chassis['height'] - 2.0 * chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+      <visual>
+        <origin xyz="${-chassis['length']*0.35} ${-chassis['width']*0.35} 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${chassis['standoff_radius']}" length="${chassis['height'] - 2.0 * chassis['deck_thickness']}"/>
+        </geometry>
+        <material name="terra_amber"/>
+      </visual>
+
+      <!-- Simplified chassis collision envelope -->
+      <collision>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${chassis['length']} ${chassis['width']} ${chassis['height']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Rear Modular Open-Top Cargo Bay -->
+    <joint name="cargo_bay_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="cargo_bay_link"/>
+      <origin xyz="${cargo['mount_x']} ${cargo['mount_y']} ${cargo['mount_z']}" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <link name="cargo_bay_link">
+      <xacro:box_inertia
+        m="${cargo['mass']}"
+        x="${cargo['length']}"
+        y="${cargo['width']}"
+        z="${cargo['height']}">
+        <origin xyz="0.0 0.0 ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+      </xacro:box_inertia>
+
+      <!-- Floor -->
+      <visual>
+        <origin xyz="0.0 0.0 ${cargo['wall_thickness']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['length']} ${cargo['width']} ${cargo['wall_thickness']}"/>
+        </geometry>
+        <material name="terra_olive"/>
+      </visual>
+      <collision>
+        <origin xyz="0.0 0.0 ${cargo['wall_thickness']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['length']} ${cargo['width']} ${cargo['wall_thickness']}"/>
+        </geometry>
+      </collision>
+
+      <!-- Front wall (+X) -->
+      <visual>
+        <origin xyz="${cargo['length']/2.0 - cargo['wall_thickness']/2.0} 0.0 ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['wall_thickness']} ${cargo['width']} ${cargo['height']}"/>
+        </geometry>
+        <material name="terra_olive"/>
+      </visual>
+      <collision>
+        <origin xyz="${cargo['length']/2.0 - cargo['wall_thickness']/2.0} 0.0 ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['wall_thickness']} ${cargo['width']} ${cargo['height']}"/>
+        </geometry>
+      </collision>
+
+      <!-- Rear wall (-X) -->
+      <visual>
+        <origin xyz="${-cargo['length']/2.0 + cargo['wall_thickness']/2.0} 0.0 ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['wall_thickness']} ${cargo['width']} ${cargo['height']}"/>
+        </geometry>
+        <material name="terra_olive"/>
+      </visual>
+      <collision>
+        <origin xyz="${-cargo['length']/2.0 + cargo['wall_thickness']/2.0} 0.0 ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['wall_thickness']} ${cargo['width']} ${cargo['height']}"/>
+        </geometry>
+      </collision>
+
+      <!-- Left wall (+Y) -->
+      <visual>
+        <origin xyz="0.0 ${cargo['width']/2.0 - cargo['wall_thickness']/2.0} ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['length']} ${cargo['wall_thickness']} ${cargo['height']}"/>
+        </geometry>
+        <material name="terra_olive"/>
+      </visual>
+      <collision>
+        <origin xyz="0.0 ${cargo['width']/2.0 - cargo['wall_thickness']/2.0} ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['length']} ${cargo['wall_thickness']} ${cargo['height']}"/>
+        </geometry>
+      </collision>
+
+      <!-- Right wall (-Y) -->
+      <visual>
+        <origin xyz="0.0 ${-cargo['width']/2.0 + cargo['wall_thickness']/2.0} ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['length']} ${cargo['wall_thickness']} ${cargo['height']}"/>
+        </geometry>
+        <material name="terra_olive"/>
+      </visual>
+      <collision>
+        <origin xyz="0.0 ${-cargo['width']/2.0 + cargo['wall_thickness']/2.0} ${cargo['height']/2.0}" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <box size="${cargo['length']} ${cargo['wall_thickness']} ${cargo['height']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- 9-DoF IMU (BNO085) at chassis center -->
+    <joint name="imu_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="imu_link"/>
+      <origin xyz="${sensors['imu']['x']} ${sensors['imu']['y']} ${sensors['imu']['z']}" rpy="0.0 0.0 0.0"/>
+    </joint>
+    <link name="imu_link">
+      <xacro:box_inertia m="${sensors['imu']['mass']}" x="0.020" y="0.020" z="0.005">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+      <visual>
+        <geometry><box size="0.020 0.020 0.005"/></geometry>
+        <material name="terra_sensor_blue"/>
+      </visual>
+    </link>
+
+    <!-- 2D LiDAR (LD19 / RPLIDAR A1) mounted low on front nose for unobstructed crane aft sweep -->
+    <joint name="lidar_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_link"/>
+      <origin xyz="${sensors['lidar']['x']} ${sensors['lidar']['y']} ${sensors['lidar']['z']}" rpy="0.0 0.0 0.0"/>
+    </joint>
+    <link name="lidar_link">
+      <xacro:cylinder_inertia
+        m="${sensors['lidar']['mass']}"
+        r="${sensors['lidar']['radius']}"
+        h="${sensors['lidar']['height']}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:cylinder_inertia>
+      <visual>
+        <geometry>
+          <cylinder radius="${sensors['lidar']['radius']}" length="${sensors['lidar']['height']}"/>
+        </geometry>
+        <material name="terra_sensor_blue"/>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="${sensors['lidar']['radius']}" length="${sensors['lidar']['height']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- RGB-D AI Camera (Luxonis OAK-D Lite) on front upper edge -->
+    <joint name="camera_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="camera_link"/>
+      <origin xyz="${sensors['camera']['x']} ${sensors['camera']['y']} ${sensors['camera']['z']}" rpy="0.0 ${sensors['camera']['pitch']} 0.0"/>
+    </joint>
+    <link name="camera_link">
+      <xacro:box_inertia
+        m="${sensors['camera']['mass']}"
+        x="${sensors['camera']['length']}"
+        y="${sensors['camera']['width']}"
+        z="${sensors['camera']['height']}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+      <visual>
+        <geometry>
+          <box size="${sensors['camera']['length']} ${sensors['camera']['width']} ${sensors['camera']['height']}"/>
+        </geometry>
+        <material name="terra_sensor_blue"/>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="${sensors['camera']['length']} ${sensors['camera']['width']} ${sensors['camera']['height']}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Standard REP-103 camera optical frame (+Z forward, +X right, +Y down) -->
+    <joint name="camera_optical_joint" type="fixed">
+      <parent link="camera_link"/>
+      <child link="camera_optical_frame"/>
+      <origin xyz="0.0 0.0 0.0" rpy="${-pi/2.0} 0.0 ${-pi/2.0}"/>
+    </joint>
+    <link name="camera_optical_frame"/>
+
+  </xacro:macro>
+
+</robot>

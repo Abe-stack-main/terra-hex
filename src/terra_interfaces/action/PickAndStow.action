@@ -1,0 +1,14 @@
+# Autonomous crane pick-from-ground and stow-in-cargo-bay action
+geometry_msgs/PoseStamped target_pose
+string object_class
+float32 estimated_diameter_m
+bool return_home_after_stow
+---
+bool success
+string message
+float32 final_grip_effort
+uint8 stowed_item_count
+---
+string current_state
+float32 progress
+float32 grip_effort
