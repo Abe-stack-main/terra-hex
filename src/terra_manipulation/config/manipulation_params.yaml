@@ -1,0 +1,17 @@
+terra_manipulation_node:
+  ros__parameters:
+    control_rate_hz: 50.0
+    velocity_scale: 0.65
+    gripper_velocity_scale: 0.70
+    # Normalized ratios relative to crane/gripper YAML dimensions (scale-invariant)
+    pre_grasp_height_ratio: 0.35       # Multiple of l_stick above target pose
+    transit_clearance_ratio: 0.55      # Multiple of cargo_bay.height above bay rim
+    default_grasp_pitch_rad: -1.5708   # Top-down grasp (-90 deg)
+    default_drop_pitch_rad: -1.4835    # -85 deg into rear cargo bay (comfortable wrist margin)
+    grasp_effort_ratio: 0.45           # Target grip torque as fraction of gripper effort_limit
+    min_contact_effort_ratio: 0.15     # Minimum effort required to confirm object contact
+    default_item_mass_kg: 0.18         # Fallback payload mass estimate per stowed item
+    publish_joint_states: true
+    publish_leg_joint_states: true     # Hold legs in nominal stance when running standalone RViz demo
+    publish_markers: true
+    simulate_contact: true             # Use built-in compliant contact model when no external effort sensor

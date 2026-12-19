@@ -1,0 +1,7 @@
+crane_arm:
+  kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.05
+  kinematics_solver_attempts: 3
+  # 4-DoF crane arm uses position-only IK in MoveIt 2 (or analytical IK in terra_manipulation)
+  position_only_ik: true

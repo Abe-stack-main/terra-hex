@@ -1,0 +1,23 @@
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - crane_arm_controller
+    - gripper_controller
+
+  crane_arm_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - crane_base_yaw_joint
+      - crane_boom_pitch_joint
+      - crane_stick_pitch_joint
+      - crane_wrist_pitch_joint
+
+  gripper_controller:
+    type: GripperCommand
+    action_ns: gripper_cmd
+    default: true
+    joints:
+      - gripper_finger_1_proximal_joint

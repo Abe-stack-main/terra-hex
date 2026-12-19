@@ -1,0 +1,29 @@
+default_velocity_scaling_factor: 0.65
+default_acceleration_scaling_factor: 0.50
+
+joint_limits:
+  crane_base_yaw_joint:
+    has_velocity_limits: true
+    max_velocity: 3.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+  crane_boom_pitch_joint:
+    has_velocity_limits: true
+    max_velocity: 3.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+  crane_stick_pitch_joint:
+    has_velocity_limits: true
+    max_velocity: 3.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+  crane_wrist_pitch_joint:
+    has_velocity_limits: true
+    max_velocity: 3.5
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+  gripper_finger_1_proximal_joint:
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 8.0

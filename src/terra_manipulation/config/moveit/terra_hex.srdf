@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MoveIt 2 Semantic Robot Description Format (SRDF) skeleton for TERRA-HEX 4-DoF Crane Arm -->
+<robot name="terra_hex">
+
+  <!-- 4-DoF Crane Manipulator Arm Group -->
+  <group name="crane_arm">
+    <chain base_link="base_link" tip_link="gripper_tcp_link"/>
+  </group>
+
+  <!-- 3-Finger Symmetric Adaptive Gripper Group (1 master + 5 mimic joints) -->
+  <group name="gripper">
+    <joint name="gripper_finger_1_proximal_joint"/>
+    <link name="gripper_base_link"/>
+    <link name="gripper_finger_1_proximal_link"/>
+    <link name="gripper_finger_1_distal_link"/>
+    <link name="gripper_finger_2_proximal_link"/>
+    <link name="gripper_finger_2_distal_link"/>
+    <link name="gripper_finger_3_proximal_link"/>
+    <link name="gripper_finger_3_distal_link"/>
+    <link name="gripper_tcp_link"/>
+  </group>
+
+  <!-- End Effector Binding -->
+  <end_effector name="adaptive_gripper" parent_link="crane_wrist_link" group="gripper" parent_group="crane_arm"/>
+
+  <!-- Named Arm States (synchronized with terra_description/config/dimensions_05m.yaml) -->
+  <group_state name="stowed" group="crane_arm">
+    <joint name="crane_base_yaw_joint" value="0.0"/>
+    <joint name="crane_boom_pitch_joint" value="1.350"/>
+    <joint name="crane_stick_pitch_joint" value="-2.350"/>
+    <joint name="crane_wrist_pitch_joint" value="-0.570"/>
+  </group_state>
+
+  <group_state name="ready_front" group="crane_arm">
+    <joint name="crane_base_yaw_joint" value="0.0"/>
+    <joint name="crane_boom_pitch_joint" value="0.750"/>
+    <joint name="crane_stick_pitch_joint" value="-1.550"/>
+    <joint name="crane_wrist_pitch_joint" value="-0.770"/>
+  </group_state>
+
+  <group_state name="cargo_drop" group="crane_arm">
+    <joint name="crane_base_yaw_joint" value="3.1415"/>
+    <joint name="crane_boom_pitch_joint" value="1.500"/>
+    <joint name="crane_stick_pitch_joint" value="-1.018"/>
+    <joint name="crane_wrist_pitch_joint" value="-1.966"/>
+  </group_state>
+
+  <!-- Named Gripper States -->
+  <group_state name="stowed" group="gripper">
+    <joint name="gripper_finger_1_proximal_joint" value="-0.200"/>
+  </group_state>
+
+  <group_state name="open" group="gripper">
+    <joint name="gripper_finger_1_proximal_joint" value="-0.850"/>
+  </group_state>
+
+  <group_state name="closed" group="gripper">
+    <joint name="gripper_finger_1_proximal_joint" value="0.040"/>
+  </group_state>
+
+  <!-- Passive / Non-MoveIt Joints (6x3 leg joints controlled by terra_locomotion + 5 mimic gripper joints) -->
+  <passive_joint name="fl_coxa_joint"/>
+  <passive_joint name="fl_femur_joint"/>
+  <passive_joint name="fl_tibia_joint"/>
+  <passive_joint name="ml_coxa_joint"/>
+  <passive_joint name="ml_femur_joint"/>
+  <passive_joint name="ml_tibia_joint"/>
+  <passive_joint name="rl_coxa_joint"/>
+  <passive_joint name="rl_femur_joint"/>
+  <passive_joint name="rl_tibia_joint"/>
+  <passive_joint name="fr_coxa_joint"/>
+  <passive_joint name="fr_femur_joint"/>
+  <passive_joint name="fr_tibia_joint"/>
+  <passive_joint name="mr_coxa_joint"/>
+  <passive_joint name="mr_femur_joint"/>
+  <passive_joint name="mr_tibia_joint"/>
+  <passive_joint name="rr_coxa_joint"/>
+  <passive_joint name="rr_femur_joint"/>
+  <passive_joint name="rr_tibia_joint"/>
+  <passive_joint name="gripper_finger_2_proximal_joint"/>
+  <passive_joint name="gripper_finger_3_proximal_joint"/>
+  <passive_joint name="gripper_finger_1_distal_joint"/>
+  <passive_joint name="gripper_finger_2_distal_joint"/>
+  <passive_joint name="gripper_finger_3_distal_joint"/>
+
+  <!-- Adjacent & Fixed Self-Collision Exemptions -->
+  <disable_collisions link1="base_link" link2="cargo_bay_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="lidar_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="camera_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="crane_turret_link" reason="Adjacent"/>
+  <disable_collisions link1="crane_turret_link" link2="crane_boom_link" reason="Adjacent"/>
+  <disable_collisions link1="crane_turret_link" link2="cargo_bay_link" reason="Never"/>
+  <disable_collisions link1="crane_boom_link" link2="crane_stick_link" reason="Adjacent"/>
+  <disable_collisions link1="crane_stick_link" link2="crane_wrist_link" reason="Adjacent"/>
+  <disable_collisions link1="crane_wrist_link" link2="gripper_base_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base_link" link2="gripper_finger_1_proximal_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base_link" link2="gripper_finger_2_proximal_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base_link" link2="gripper_finger_3_proximal_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_finger_1_proximal_link" link2="gripper_finger_1_distal_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_finger_2_proximal_link" link2="gripper_finger_2_distal_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_finger_3_proximal_link" link2="gripper_finger_3_distal_link" reason="Adjacent"/>
+</robot>
