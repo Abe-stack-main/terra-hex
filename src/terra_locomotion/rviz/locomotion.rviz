@@ -1,0 +1,93 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 0.25
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Name: Grid
+      Plane: XY
+      Plane Cell Count: 24
+      Reference Frame: <Fixed Frame>
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Enabled: true
+      Name: RobotModel
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Frame Timeout: 15
+      Marker Scale: 0.07
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: EnvelopeBounds
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /terra/envelope_markers
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: SupportPolygon
+      Topic:
+        Depth: 5
+        Reliability Policy: Reliable
+        Value: /terra/support_polygon
+    - Class: rviz_default_plugins/Odometry
+      Enabled: true
+      Keep: 40
+      Name: LegOdometry
+      Shape:
+        Alpha: 0.8
+        Axes Length: 0.08
+        Axes Radius: 0.008
+        Color: 40; 210; 255
+        Head Length: 0.03
+        Head Radius: 0.015
+        Shaft Length: 0.06
+        Shaft Radius: 0.006
+        Value: Arrow
+      Topic:
+        Depth: 10
+        Reliability Policy: Reliable
+        Value: /odom/legs
+  Enabled: true
+  Global Options:
+    Background Color: 38; 42; 48
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.45
+      Focal Point:
+        X: 0.0
+        Y: 0.0
+        Z: 0.16
+      Name: Current View
+      Pitch: 0.52
+      Yaw: 0.78
+Window Geometry:
+  Height: 840
+  Width: 1320
+  X: 60
+  Y: 60

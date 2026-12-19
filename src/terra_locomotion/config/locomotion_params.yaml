@@ -1,0 +1,28 @@
+# TERRA-HEX Locomotion Runtime Parameters
+# Physical link lengths, mounts, and joint limits are always loaded from
+# terra_description/config/dimensions_*.yaml (never duplicated here).
+
+terra_locomotion_node:
+  ros__parameters:
+    control_rate_hz: 50.0
+    cmd_vel_timeout_s: 0.5
+    default_gait: "TRIPOD"          # TRIPOD, RIPPLE, WAVE, STANCE
+    step_height_ratio: 0.30         # Fraction of l2_femur (~0.0315 m on Phase A)
+    step_frequency_hz: 1.0          # Gait cycles per second
+    max_stride_ratio: 0.42          # Max half-stride as fraction of l2_femur
+    max_linear_vel_mps: 0.16        # Nominal Phase A cruise speed (scaled automatically if needed)
+    max_angular_vel_rps: 0.80       # Nominal yaw rate (rad/s)
+    # IMU body stabilization & heavy-load safety
+    enable_stabilizer: true
+    stabilizer_kp_roll: 0.85
+    stabilizer_kp_pitch: 0.85
+    stabilizer_kd_roll: 0.08
+    stabilizer_kd_pitch: 0.08
+    stabilizer_max_tilt_rad: 0.2618 # +/-15 deg max body leveling authority
+    enable_com_shift: true
+    auto_wave_payload_kg: 0.50      # Enforce WAVE gait above 0.5 kg payload (STS3215 torque margin)
+    auto_wave_slope_rad: 0.2618     # Enforce WAVE gait above 15 deg terrain tilt
+    # Simulation vs hardware bridge toggles
+    publish_joint_states: true      # True for RViz kinematic sim; False when Webots/HW bridge publishes
+    publish_odom_tf: true           # True for RViz standalone; False when robot_localization EKF owns odom->base_footprint
+    publish_support_markers: true
