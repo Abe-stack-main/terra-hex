@@ -1,0 +1,25 @@
+# ROS 2 / colcon build artifacts
+/build/
+/install/
+/log/
+
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Auto-downloaded third-party vendor datasheet PDFs (regenerate via scripts/fetch_docs.py)
+docs/references/pdfs/
+
+# Temporary / OS / editor files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
